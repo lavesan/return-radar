@@ -54,6 +54,6 @@ test("the policy route validates its input and never exposes a key", async ({ re
   const ok = await request.post("/api/policy", { data: { store: "Mercado Livre", purchasedAt: "2026-12-20" } });
   expect(ok.status()).toBe(200);
   const body = await ok.text();
-  expect(body).toContain('"source":"store"');
+  expect(body).toContain('"windowDays"');
   expect(body).not.toMatch(/pm_live_|Bearer/);
 });

@@ -1,4 +1,4 @@
-import { MERCADO_LIVRE_POLICY, returnDeadline } from "@repo/shared";
+import { returnDeadline, statutoryFallback } from "@repo/shared";
 import { receiptStore } from "./receipt-store";
 import type { StoredReceipt } from "./storage";
 
@@ -19,7 +19,10 @@ const RECENT_ORDERS: { purchasedAt: string; items: [name: string, priceCents: nu
   { purchasedAt: "2026-12-16", items: [["Universal Waterproof Cover With Floating Buoy", 8990]] },
 ];
 
+const signature = (r?: StoredReceipt) => JSON.stringify(r?.items.map((i) => [i.name, i.windowDays, i.policySource, i.deadline]));
+
 export function recentPurchases(): StoredReceipt[] {
+  const policy = statutoryFallback(); // Brazil is outside Pricemend's coverage, so these carry the statutory estimate
   return RECENT_ORDERS.map((order, index) => ({
     id: `${SEED_ID_PREFIX}${index + 1}`,
     store: "Mercado Livre",
@@ -29,11 +32,11 @@ export function recentPurchases(): StoredReceipt[] {
       id: `${SEED_ID_PREFIX}${index + 1}-${n + 1}`,
       name,
       priceCents,
-      windowDays: MERCADO_LIVRE_POLICY.windowDays,
-      deadline: returnDeadline(order.purchasedAt, MERCADO_LIVRE_POLICY.windowDays),
-      policySource: MERCADO_LIVRE_POLICY.source,
-      policyConfidence: MERCADO_LIVRE_POLICY.confidence,
-      policyNote: MERCADO_LIVRE_POLICY.note,
+      windowDays: policy.windowDays,
+      deadline: returnDeadline(order.purchasedAt, policy.windowDays),
+      policySource: policy.source,
+      policyConfidence: policy.confidence,
+      policyNote: policy.note,
     })),
   }));
 }
@@ -46,7 +49,7 @@ export function seedIfFirstVisit(): boolean {
     if (onlySeed) {
       // Refresh stale built-in copies (e.g. after a wording update) without restoring ones the visitor deleted.
       const fresh = new Map(recentPurchases().map((r) => [r.id, r]));
-      const stale = current.some((r) => JSON.stringify(r.items.map((i) => i.name)) !== JSON.stringify(fresh.get(r.id)?.items.map((i) => i.name)));
+      const stale = current.some((r) => signature(r) !== signature(fresh.get(r.id)));
       if (!stale) return false;
       receiptStore.write(current.map((r) => fresh.get(r.id) ?? r));
       return true;

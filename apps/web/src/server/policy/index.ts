@@ -1,6 +1,5 @@
 import { readServerEnv } from "../env";
 import { BudgetedPolicyProvider } from "./budgeted-policy.provider";
-import { DocumentedStorePolicyProvider } from "./documented-store-policy.provider";
 import { MockPolicyProvider } from "./mock-policy.provider";
 import { PricemendPolicyProvider } from "./pricemend-policy.provider";
 import type { PolicyProvider } from "./policy.tokens";
@@ -9,10 +8,9 @@ import type { PolicyProvider } from "./policy.tokens";
 export const DAILY_UPSTREAM_BUDGET = 60;
 
 export function buildPolicyProvider(env = readServerEnv()): PolicyProvider {
-  const upstream: PolicyProvider = env.pricemendKey
+  return env.pricemendKey
     ? new BudgetedPolicyProvider(new PricemendPolicyProvider(env.pricemendKey), DAILY_UPSTREAM_BUDGET)
     : new MockPolicyProvider();
-  return new DocumentedStorePolicyProvider(upstream);
 }
 
 let shared: PolicyProvider | undefined;

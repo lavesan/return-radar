@@ -25,14 +25,3 @@ export function statutoryFallback(): ReturnPolicy {
     note: "Statutory right of withdrawal (Brazil's consumer code, art. 49): 7 days for purchases made outside a store.",
   };
 }
-
-/**
- * Mercado Livre's own statement, quoted from its order e-mail (26/12/2026): "Você poderá devolver os produtos até 30 dias
- * após o recebimento". Shared so the server lookup and the built-in recent purchases tell the same story.
- */
-export const MERCADO_LIVRE_POLICY: ReturnPolicy = {
-  windowDays: 30,
-  source: "store",
-  confidence: "confirmed",
-  note: '30 days after RECEIPT (Mercado Livre order e-mail: "You can return the products up to 30 days after receiving them"). Counted here from the purchase date — a conservative estimate: the real deadline ends later, at delivery date + 30 days.',
-};

@@ -7,8 +7,4 @@ describe("buildPolicyProvider", () => {
     expect(policy).toMatchObject({ source: "mock", windowDays: 30 });
   });
 
-  it("a store documented by the store itself wins over the upstream, with or without a key", async () => {
-    const policy = await buildPolicyProvider({ pricemendKey: "pm_x" }).lookup("Mercado Livre", "2026-12-20");
-    expect(policy).toMatchObject({ source: "store", windowDays: 30 });
-  });
 });

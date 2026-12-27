@@ -3,11 +3,11 @@ import { receiptStore } from "./receipt-store";
 import { recentPurchases, seedIfFirstVisit, SEEDED_KEY } from "./seed";
 
 describe("recentPurchases", () => {
-  it("is five Mercado Livre orders with the store's own 30-day policy and no personal data", () => {
+  it("is five Mercado Livre orders carrying the statutory estimate (Brazil is outside Pricemend) and no personal data", () => {
     const orders = recentPurchases();
     expect(orders).toHaveLength(5);
     expect(orders.every((o) => o.store === "Mercado Livre")).toBe(true);
-    expect(orders[0]!.items[0]).toMatchObject({ windowDays: 30, deadline: "2027-01-25", policySource: "store", policyConfidence: "confirmed" });
+    expect(orders[0]!.items[0]).toMatchObject({ windowDays: 7, deadline: "2027-01-02", policySource: "statutory", policyConfidence: "estimated" });
     const json = JSON.stringify(orders);
     expect(json).not.toMatch(/Vitória|CNPJ|Mastercard|@|\d{8,}/);
   });

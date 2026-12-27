@@ -1,0 +1,39 @@
+---
+description: Mandatory testing policy for every production-code change in this repo
+alwaysApply: true
+---
+
+Full reference: `docs/testing.md`. Policy an agent must follow: `AGENTS.md`
+→ "Testing — mandatory for every production-code change".
+
+Core rule: every production-code change gets risk-based test validation.
+Pick the smallest test layer that protects the changed behavior, run it,
+then run typecheck for the affected workspace. Don't run the whole suite
+for every edit.
+
+Layers:
+- Pure logic → colocated `*.spec.ts(x)` unit test.
+- NestJS service/guard/pipe → `<service>.spec.ts`, mock boundaries, never
+  the class under test.
+- Resolver/endpoint/auth/validation/status codes, or Prisma schema/query/
+  transaction → `<domain>.integration.spec.ts` (real `AppModule` + Supertest
+  + real Postgres). Run: `pnpm --filter api test:integration`.
+- React component/form/hook → colocated `*.test.tsx`, RTL + `user-event`,
+  MSW for network. Run: `pnpm --filter web test:unit`.
+- Critical full-stack workflow only → `apps/e2e/tests/*.spec.ts`
+  (Playwright). Run: `pnpm --filter e2e test:e2e`.
+
+Every unit-test suite (frontend and backend) enforces an 80% minimum
+coverage threshold — a change that drops coverage below that needs a test
+added, not the threshold lowered.
+
+Bug fixes: add a regression test that reproduces the bug and fails for the
+right reason, then fix, then confirm it passes.
+
+Never delete/skip a failing test to make the suite pass, weaken an
+assertion without confirming the requirement changed, or claim a command
+passed without running it.
+
+Backend integration tests never touch the dev database — they use
+`apps/api/.env.test` / a dedicated `<project>_test` DB. New fixture users
+go in `prisma/seed.ts`, never added by hand locally only.

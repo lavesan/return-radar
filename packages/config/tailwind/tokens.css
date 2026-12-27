@@ -1,0 +1,204 @@
+/*
+ * tokens-full.css — the FULL design-token file a new project starts from (packages/config/tailwind/tokens.css).
+ * Token names come from the shared baseline; values are this project's own.
+ *
+ * Return Radar palette (Phase 0, docs/design/direction.md): ink-green neutrals, ONE cyan accent, deadline urgency
+ * carried by positive (plenty of time) / warning (soon) / negative (last days, expired). Apps do:   @import "tailwindcss";  @import "@repo/config/tailwind/tokens.css";
+ *
+ * Rule: components use semantic token classes (bg-background, text-foreground, text-positive…), never a raw Tailwind
+ * colour and never `dark:`. Need a new colour? Add a token HERE first (both :root/.light AND .dark).
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `.light` re-declares the light tokens for a subtree so a light panel can sit inside a dark page (Storybook's
+ * Light | Dark side by side). The app itself only toggles `.dark` on <html>. */
+:root,
+.light {
+  --color-background: #f5f6f2;
+  --color-surface: #edefe9;            /* inner block background */
+  --color-surface-elevated: #ffffff;   /* cards */
+  --color-overlay: rgba(12, 24, 22, 0.42);
+
+  --color-foreground: #10201c;
+  --color-muted-foreground: #56665f;
+  --color-subtle-foreground: #8a9a93;
+
+  --color-border: #e0e5de;
+  --color-border-strong: #c6cfc6;
+
+  /* ONE accent for action/selection */
+  --color-accent: #087a94;
+  --color-accent-foreground: #ffffff;
+  --color-accent-muted: rgba(10, 138, 166, 0.1);
+
+  /* semantic: only where it MEANS something (gain/loss, ok/error, attention) */
+  --color-positive: #2f9e5b;
+  --color-positive-muted: rgba(47, 158, 91, 0.1);
+  --color-negative: #d23a3a;
+  --color-negative-muted: rgba(210, 58, 58, 0.09);
+  --color-warning: #c77a0a;
+  --color-warning-muted: rgba(199, 122, 10, 0.11);
+  --color-neutral: #56665f;
+  --color-neutral-muted: rgba(86, 102, 95, 0.1);
+  /* optional secondary brand hue (AI/assistant, premium, 'new'); used by StatTile iconTone="highlight" */
+  --color-highlight: #7c5cff;
+  --color-highlight-muted: rgba(124, 92, 255, 0.12);
+
+  /* categorical chart series — distinguishable in light AND dark */
+  --color-series-1: #16a34a;
+  --color-series-2: #1f7aff;
+  --color-series-3: #7c3aed;
+  --color-series-4: #d97706;
+  --color-series-5: #0891b2;
+  --color-series-6: #db2777;
+
+  --radius-card: 0.75rem;
+
+  /* elevation — soft and layered */
+  --shadow-card: 0 1px 2px rgba(13, 27, 46, 0.04), 0 4px 14px rgba(13, 27, 46, 0.05);
+  --shadow-pop: 0 10px 30px rgba(13, 27, 46, 0.14);
+  --shadow-glow: 0 0 0 1px rgba(124, 92, 255, 0.35), 0 6px 22px rgba(124, 92, 255, 0.22);
+  --shadow-accent: 0 6px 18px rgba(10, 138, 166, 0.28);
+
+  --scroll-thumb: rgba(91, 107, 128, 0.32);
+  --scroll-thumb-hover: rgba(10, 138, 166, 0.55);
+  --scroll-thumb-active: rgba(10, 138, 166, 0.8);
+
+  /* page background: a soft accent veil at the top */
+  --page-glow: radial-gradient(1100px 520px at 18% -8%, rgba(10, 138, 166, 0.08), transparent 62%);
+}
+
+.dark {
+  --color-background: #080e0e;
+  --color-surface: #0f1819;
+  --color-surface-elevated: #0c1415;
+  --color-overlay: rgba(2, 8, 8, 0.7);
+
+  --color-foreground: #ecf4f1;
+  --color-muted-foreground: #8aa09a;
+  --color-subtle-foreground: #587068;
+
+  --color-border: #172426;
+  --color-border-strong: #233a3c;
+
+  --color-accent: #22c7e6;
+  --color-accent-foreground: #ffffff;
+  --color-accent-muted: rgba(34, 199, 230, 0.14);
+
+  --color-positive: #3ecf7a;
+  --color-positive-muted: rgba(62, 207, 122, 0.13);
+  --color-negative: #ff5d5d;
+  --color-negative-muted: rgba(255, 93, 93, 0.13);
+  --color-warning: #f2a93b;
+  --color-warning-muted: rgba(242, 169, 59, 0.13);
+  --color-neutral: #8aa09a;
+  --color-neutral-muted: rgba(138, 160, 154, 0.12);
+  --color-highlight: #8b7bff;
+  --color-highlight-muted: rgba(139, 123, 255, 0.16);
+
+  --color-series-1: #22c55e;
+  --color-series-2: #2a83ff;
+  --color-series-3: #a78bfa;
+  --color-series-4: #f5a524;
+  --color-series-5: #22d3ee;
+  --color-series-6: #f472b6;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 8px 24px rgba(0, 4, 12, 0.35);
+  --shadow-pop: 0 14px 40px rgba(0, 4, 12, 0.6);
+  --shadow-glow: 0 0 0 1px rgba(139, 123, 255, 0.45), 0 6px 24px rgba(139, 123, 255, 0.28);
+  --shadow-accent: 0 6px 22px rgba(34, 199, 230, 0.32);
+
+  --scroll-thumb: rgba(142, 160, 184, 0.3);
+  --scroll-thumb-hover: rgba(34, 199, 230, 0.5);
+  --scroll-thumb-active: rgba(34, 199, 230, 0.8);
+
+  --page-glow: radial-gradient(1200px 560px at 22% -10%, rgba(34, 199, 230, 0.10), transparent 60%);
+}
+
+/* Thin, round, almost invisible scrollbar; thickens + takes the accent on hover. `.scrollbar-none` hides it. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border: 4px solid transparent;
+  border-radius: 9999px;
+  background-clip: padding-box;
+  min-height: 40px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+  border-width: 3px;
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scroll-thumb-active);
+  border-width: 3px;
+}
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Micro-interactions — short, no bounce. "Reduce motion" at the OS level must switch them off (see design-system doc). */
+@keyframes ds-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ds-pop-in { from { transform: translateY(8px) scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ds-rise-in { from { transform: translateY(4px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ds-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes ds-slide-in-right { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes ds-slide-in-up { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-overlay: var(--color-overlay);
+  --color-foreground: var(--color-foreground);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-subtle-foreground: var(--color-subtle-foreground);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-accent-muted: var(--color-accent-muted);
+  --color-positive: var(--color-positive);
+  --color-positive-muted: var(--color-positive-muted);
+  --color-negative: var(--color-negative);
+  --color-negative-muted: var(--color-negative-muted);
+  --color-warning: var(--color-warning);
+  --color-warning-muted: var(--color-warning-muted);
+  --color-neutral: var(--color-neutral);
+  --color-neutral-muted: var(--color-neutral-muted);
+  --color-highlight: var(--color-highlight);
+  --color-highlight-muted: var(--color-highlight-muted);
+  --color-series-1: var(--color-series-1);
+  --color-series-2: var(--color-series-2);
+  --color-series-3: var(--color-series-3);
+  --color-series-4: var(--color-series-4);
+  --color-series-5: var(--color-series-5);
+  --color-series-6: var(--color-series-6);
+  --radius-card: var(--radius-card);
+  --shadow-accent: var(--shadow-accent);
+  --shadow-glow: var(--shadow-glow);
+
+  /* Geist Sans + Geist Mono (Vercel Geist reference). Numbers always use font-mono tabular-nums. */
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}

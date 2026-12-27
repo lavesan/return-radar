@@ -1,0 +1,28 @@
+{
+  "name": "return-radar",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.11.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test:unit",
+    "test:unit": "turbo run test:unit",
+    "test:e2e": "turbo run test:e2e",
+    "test:coverage": "turbo run test:coverage",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "storybook": "pnpm --filter @repo/ui storybook",
+    "build-storybook": "pnpm --filter @repo/ui build-storybook",
+    "test:stories": "pnpm --filter @repo/ui test:stories"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "turbo": "^2.10.12",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,15 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  esbuild: true
+  "@swc/core": true
+  sharp: true
+  msw: true
+  "@scarf/scarf": false
+  unrs-resolver: true
+
+overrides:
+  esbuild: ">=0.28.1"
+  effect: ">=3.22.1"

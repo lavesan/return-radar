@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "@repo/config/tailwind/tokens.css";
+
+@source "./";
+@source "../modules/";
+@source "../shared/";
+@source "../../../../packages/ui/src/";
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image: var(--page-glow);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+::selection {
+  background-color: var(--color-accent-muted);
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+summary,
+label:has(> input[type="checkbox"]:not(:disabled)) {
+  cursor: pointer;
+}
+button:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Return Radar — Lista (celular)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#f5f6f2;color:#10201c;font-family:'Geist',system-ui,sans-serif;font-size:14px;display:flex;flex-direction:column;position:relative;overflow:hidden">
+  <header style="padding:20px 16px 12px;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <h1 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-0.01em">Prazos</h1>
+      <p style="margin:2px 0 0;color:#56665f;font-size:13px">2 vencem em 7 dias</p>
+    </div>
+    <a href="#" style="height:40px;padding:0 14px;display:inline-flex;align-items:center;border-radius:10px;background:#087a94;color:#ffffff;font-weight:600;text-decoration:none">Adicionar</a>
+  </header>
+  <section style="display:flex;gap:10px;padding:0 16px 12px;overflow-x:auto">
+    <sc-for list="{{kpis}}" as="k" hint-placeholder-count="3">
+      <div style="flex:0 0 132px;background:#ffffff;border:1px solid #e0e5de;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:12px;color:#56665f">{{k.label}}</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:22px;font-weight:500;color:{{k.color}}">{{k.value}}</span>
+      </div>
+    </sc-for>
+  </section>
+  <section style="flex:1 1 0;min-height:0;overflow:hidden;padding:0 16px;display:flex;flex-direction:column;gap:8px">
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+      <div style="background:#ffffff;border:1px solid #e0e5de;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;min-height:64px;box-sizing:border-box">
+        <div style="flex:1 1 0;min-width:0">
+          <div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</div>
+          <div style="font-size:12px;color:#56665f;margin-top:2px">{{r.store}} · <span style="font-family:'Geist Mono',monospace">{{r.price}}</span></div>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;border-radius:999px;background:{{r.bg}};color:{{r.color}};box-sizing:border-box">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="{{r.color}}" stroke-opacity="0.25" stroke-width="2.5"/><circle cx="11" cy="11" r="8" fill="none" stroke="{{r.color}}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="{{r.dash}}" transform="rotate(-90 11 11)"/></svg>
+          <span style="font-family:'Geist Mono',monospace;font-size:13px;font-weight:500">{{r.label}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+  <nav style="height:64px;flex:0 0 64px;border-top:1px solid #e0e5de;background:#ffffff;display:flex;align-items:center;justify-content:space-around;font-size:12px">
+    <a href="#" style="color:#087a94;font-weight:600;text-decoration:none">Prazos</a>
+    <a href="#" style="color:#56665f;text-decoration:none">Recibos</a>
+    <a href="#" style="color:#56665f;text-decoration:none">Lojas</a>
+    <a href="#" style="color:#56665f;text-decoration:none">Mais</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = 2 * Math.PI * 8;
+    const tone = (d) => d < 0 ? ['rgba(86,102,95,0.1)', '#56665f'] : d <= 3 ? ['rgba(210,58,58,0.09)', '#b42f2f'] : d <= 14 ? ['rgba(199,122,10,0.11)', '#8f5606'] : ['rgba(47,158,91,0.1)', '#1f7a43'];
+    const items = [
+      ['Tênis Nike Pegasus 41', 'Centauro', 'R$ 599,90', 2, 7],
+      ['Fone Soundcore Q30', 'Amazon', 'R$ 349,90', 7, 14],
+      ['Cafeteira Nespresso Vertuo', 'Magazine Luiza', 'R$ 749,00', 15, 30],
+      ['Camisa de linho', 'Zara', 'R$ 229,90', 29, 30],
+      ['Teclado MX Keys', 'Kabum', 'R$ 699,00', -6, 7],
+    ];
+    const rows = items.map(([name, store, price, d, w]) => {
+      const [bg, color] = tone(d);
+      const frac = d < 0 ? 0 : Math.min(1, d / w);
+      return { name, store, price, bg, color, label: d < 0 ? 'Venceu' : d + 'd', dash: (C * frac) + ' ' + C };
+    });
+    const kpis = [
+      { label: 'Prazo aberto', value: '4', color: '#10201c' },
+      { label: 'Em 7 dias', value: '2', color: '#8f5606' },
+      { label: 'Devolvível', value: 'R$ 1.928', color: '#10201c' },
+    ];
+    return { rows, kpis };
+  }
+}
+</script>
+</body>
+</html>

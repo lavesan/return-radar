@@ -1,0 +1,114 @@
+import { statutoryFallback, type PolicyConfidence, type ReturnPolicy } from "@repo/shared";
+import { normalizeStore } from "./normalize-store";
+import type { PolicyProvider } from "./policy.tokens";
+
+const BASE_URL = "https://pricemend.com";
+const TIMEOUT_MS = 10_000;
+
+interface SearchResponse {
+  matches: { id: string; name: string; country: string }[];
+}
+
+/** The subset of `GET /v1/deadline` we use. */
+interface DeadlineResponse {
+  name: string;
+  applies: boolean;
+  /** Return deadline; when `no_return_deadline` is true this is only the price-adjustment window. */
+  deadline: string | null;
+  standard_deadline?: string | null;
+  window_days: number | null;
+  confidence: string;
+  season?: string | null;
+  note?: string | null;
+  no_return_deadline?: boolean;
+}
+
+export type FetchLike = (url: string, init: { headers: Record<string, string>; signal: AbortSignal }) => Promise<{
+  ok: boolean;
+  status: number;
+  json(): Promise<unknown>;
+}>;
+
+/**
+ * Pricemend adapter (https://pricemend.com/docs). Contract verified against the live API on 2026-12-25:
+ *  - `GET /v1/search?q=<name>` → `{ matches: [{ id, name, country }] }` (store name → retailer id);
+ *  - `GET /v1/deadline?store=<id>&purchased=<YYYY-MM-DD>` → deadline, window, `confidence`, seasonal `season`.
+ * `Authorization: Bearer <key>`. The trial key reads at most 50 distinct stores / 200 calls, so every answer is cached
+ * (store id per name, policy per store+date) for the life of the process.
+ *
+ * Coverage is US/CA/UK/ES/IN/AU/… — **not Brazil**. A store Pricemend doesn't know answers the statutory fallback
+ * (flagged as an estimate) instead of failing. Auth/quota/network errors THROW; `the route` degrades those to the fallback.
+ */
+export class PricemendPolicyProvider implements PolicyProvider {
+  private readonly storeIds = new Map<string, string | null>();
+  private readonly policies = new Map<string, ReturnPolicy>();
+
+  constructor(
+    private readonly apiKey: string,
+    private readonly fetchImpl: FetchLike = (url, init) => fetch(url, init),
+  ) {}
+
+  async lookup(store: string, purchasedAt: string): Promise<ReturnPolicy> {
+    const id = await this.resolveStoreId(store);
+    if (!id) {
+      return {
+        ...statutoryFallback(),
+        note: `Loja "${store}" não encontrada no Pricemend (cobertura: EUA, Canadá, Reino Unido, Espanha…, não o Brasil) — prazo legal estimado.`,
+      };
+    }
+    const key = `${id}|${purchasedAt}`;
+    const cached = this.policies.get(key);
+    if (cached) return cached;
+    const policy = this.toPolicy(await this.get<DeadlineResponse>(`/v1/deadline?store=${encodeURIComponent(id)}&purchased=${encodeURIComponent(purchasedAt)}`));
+    this.policies.set(key, policy);
+    return policy;
+  }
+
+  private async resolveStoreId(store: string): Promise<string | null> {
+    const name = normalizeStore(store);
+    if (this.storeIds.has(name)) return this.storeIds.get(name) ?? null;
+    const { matches } = await this.get<SearchResponse>(`/v1/search?q=${encodeURIComponent(store.trim())}`);
+    // Prefer an exact name match; otherwise the first hit (the API ranks US stores first).
+    const best = matches.find((m) => normalizeStore(m.name) === name) ?? matches[0];
+    const id = best?.id ?? null;
+    this.storeIds.set(name, id);
+    return id;
+  }
+
+  private toPolicy(r: DeadlineResponse): ReturnPolicy {
+    if (r.no_return_deadline || (!r.standard_deadline && !r.deadline)) {
+      return {
+        windowDays: null,
+        deadline: null,
+        source: "pricemend",
+        confidence: this.confidence(r.confidence),
+        note: `${r.name} não declara um prazo de devolução — sem data limite.`,
+      };
+    }
+    const season = r.season ? ` Prazo estendido da temporada: ${r.season}.` : "";
+    return {
+      windowDays: r.window_days,
+      deadline: r.standard_deadline ?? r.deadline,
+      source: "pricemend",
+      confidence: this.confidence(r.confidence),
+      note: `Política de ${r.name} segundo o Pricemend (fonte: ${r.confidence}).${season}`,
+    };
+  }
+
+  /** Only a record quoted from the retailer's own page counts as confirmed; everything else is an estimate. */
+  private confidence(raw: string): PolicyConfidence {
+    return raw === "confirmed" ? "confirmed" : "estimated";
+  }
+
+  private async get<T>(path: string): Promise<T> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const res = await this.fetchImpl(`${BASE_URL}${path}`, { headers: { Authorization: `Bearer ${this.apiKey}`, Accept: "application/json" }, signal: controller.signal });
+      if (!res.ok) throw new Error(`Pricemend answered HTTP ${res.status} for ${path.split("?")[0]}`);
+      return (await res.json()) as T;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}

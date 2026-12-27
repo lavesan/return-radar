@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Return Radar — Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:100%;min-height:900px;box-sizing:border-box;display:flex;flex-wrap:wrap;background:#080e0e;color:#ecf4f1;font-family:'Geist',system-ui,sans-serif;font-size:14px">
+  <aside style="width:232px;flex:0 0 232px;box-sizing:border-box;padding:20px 14px;border-right:1px solid #172426;display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#22c7e6" stroke-width="1.5" aria-hidden="true"><circle cx="13" cy="13" r="11"/><circle cx="13" cy="13" r="6"/><path d="M13 13 L21 8" stroke-linecap="round"/></svg>
+      <span style="font-weight:600;font-size:15px">Return Radar</span>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:2px">
+      <a href="#" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;background:rgba(34,199,230,0.14);color:#22c7e6;text-decoration:none;font-weight:500">Prazos</a>
+      <a href="#" style="display:flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;color:#8aa09a;text-decoration:none">Recibos</a>
+      <a href="#" style="display:flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;color:#8aa09a;text-decoration:none">Lojas</a>
+      <a href="#" style="display:flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;color:#8aa09a;text-decoration:none">Configurações</a>
+    </nav>
+  </aside>
+  <main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:24px">
+    <header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div>
+        <h1 style="margin:0;font-size:28px;font-weight:600;letter-spacing:-0.02em">Prazos de devolução</h1>
+        <p style="margin:6px 0 0;color:#8aa09a">Tudo que você comprou, ordenado pelo último dia para devolver.</p>
+      </div>
+      <a href="#" style="height:40px;padding:0 16px;display:inline-flex;align-items:center;border-radius:10px;background:#22c7e6;color:#041014;font-weight:600;text-decoration:none;box-shadow:0 6px 22px rgba(34,199,230,0.32)">Adicionar recibo</a>
+    </header>
+    <section style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+      <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+        <div style="background:#0c1415;border:1px solid #172426;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;color:#8aa09a">{{k.label}}</span>
+          <span style="font-family:'Geist Mono',monospace;font-size:28px;font-weight:500;font-variant-numeric:tabular-nums;color:{{k.color}}">{{k.value}}</span>
+          <span style="font-size:12px;color:#587068">{{k.hint}}</span>
+        </div>
+      </sc-for>
+    </section>
+    <section style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <span style="height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;background:rgba(34,199,230,0.14);color:#22c7e6;font-size:13px;font-weight:500">Todos · 5</span>
+      <span style="height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;border:1px solid #172426;color:#8aa09a;font-size:13px">Vencem em 7 dias · 2</span>
+      <span style="height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;border:1px solid #172426;color:#8aa09a;font-size:13px">Vencidos · 1</span>
+    </section>
+    <section style="background:#0c1415;border:1px solid #172426;border-radius:12px;overflow:hidden">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center;gap:16px;min-height:64px;padding:12px 20px;border-bottom:1px solid #172426;box-sizing:border-box">
+          <div style="width:36px;height:36px;border-radius:10px;background:#0f1819;display:flex;align-items:center;justify-content:center;font-weight:600;color:#8aa09a;flex:0 0 36px">{{r.initial}}</div>
+          <div style="flex:1 1 0;min-width:0">
+            <div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</div>
+            <div style="font-size:12px;color:#8aa09a;margin-top:2px">{{r.store}} · comprado em {{r.bought}}</div>
+          </div>
+          <div style="font-family:'Geist Mono',monospace;font-size:13px;color:#ecf4f1;font-variant-numeric:tabular-nums;width:96px;text-align:right">{{r.price}}</div>
+          <div style="font-size:12px;color:#587068;width:92px;text-align:right">até {{r.until}}</div>
+          <div style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;border-radius:999px;background:{{r.bg}};color:{{r.color}};min-width:84px;box-sizing:border-box">
+            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="{{r.color}}" stroke-opacity="0.25" stroke-width="2.5"/><circle cx="11" cy="11" r="8" fill="none" stroke="{{r.color}}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="{{r.dash}}" transform="rotate(-90 11 11)"/></svg>
+            <span style="font-family:'Geist Mono',monospace;font-size:13px;font-weight:500">{{r.label}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = 2 * Math.PI * 8;
+    const tone = (d) => d < 0 ? ['rgba(138,160,154,0.12)', '#8aa09a'] : d <= 3 ? ['rgba(255,93,93,0.13)', '#ff5d5d'] : d <= 14 ? ['rgba(242,169,59,0.13)', '#f2a93b'] : ['rgba(62,207,122,0.13)', '#3ecf7a'];
+    const items = [
+      ['Tênis Nike Pegasus 41', 'Centauro', '20/12', '27/12', 'R$ 599,90', 2, 7],
+      ['Fone Soundcore Q30', 'Amazon', '18/12', '01/01', 'R$ 349,90', 7, 14],
+      ['Cafeteira Nespresso Vertuo', 'Magazine Luiza', '10/12', '09/01', 'R$ 749,00', 15, 30],
+      ['Camisa de linho', 'Zara', '24/12', '23/01', 'R$ 229,90', 29, 30],
+      ['Teclado MX Keys', 'Kabum', '12/12', '19/12', 'R$ 699,00', -6, 7],
+    ];
+    const rows = items.map(([name, store, bought, until, price, d, w]) => {
+      const [bg, color] = tone(d);
+      const frac = d < 0 ? 0 : Math.min(1, d / w);
+      return { name, store, bought, until, price, initial: store[0], bg, color, label: d < 0 ? 'Venceu' : d + 'd', dash: (C * frac) + ' ' + C };
+    });
+    const kpis = [
+      { label: 'Itens com prazo aberto', value: '4', hint: 'de 5 itens cadastrados', color: '#ecf4f1' },
+      { label: 'Vencem em 7 dias', value: '2', hint: 'o primeiro em 2 dias', color: '#f2a93b' },
+      { label: 'Valor ainda devolvível', value: 'R$ 1.928', hint: 'soma dos itens abertos', color: '#ecf4f1' },
+      { label: 'Venceram', value: '1', hint: 'Teclado MX Keys', color: '#8aa09a' },
+    ];
+    return { rows, kpis };
+  }
+}
+</script>
+</body>
+</html>

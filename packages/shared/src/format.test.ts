@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+import { formatDate, formatDaysLeft, formatMoney } from "./format";
+import { statutoryFallback } from "./policy";
+
+describe("format", () => {
+  it("formats cents as BRL", () => {
+    expect(formatMoney(34990)).toBe("R$ 349,90");
+    expect(formatMoney(0)).toBe("R$ 0,00");
+  });
+
+  it("formats ISO dates", () => {
+    expect(formatDate("2026-12-27")).toBe("27/12/2026");
+    expect(formatDate("2026-12-27", true)).toBe("27/12");
+    expect(formatDate("garbage")).toBe("garbage");
+  });
+
+  it("labels days left", () => {
+    expect(formatDaysLeft(null)).toBe("—");
+    expect(formatDaysLeft(-2)).toBe("Venceu");
+    expect(formatDaysLeft(0)).toBe("Hoje");
+    expect(formatDaysLeft(12)).toBe("12d");
+  });
+
+  it("falls back to the statutory 7-day window, flagged as an estimate", () => {
+    expect(statutoryFallback()).toMatchObject({ windowDays: 7, source: "statutory", confidence: "estimated" });
+  });
+});

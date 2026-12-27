@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "@repo/config/tailwind/tokens.css";
+
+@source "../";
+
+/* Baseline used by Storybook and inherited by the app shell. */
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

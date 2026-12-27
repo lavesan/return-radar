@@ -19,8 +19,6 @@ const RECENT_ORDERS: Omit<Order, "store" | "policy">[] = [
   { purchasedAt: "2026-12-16", items: [["Universal Waterproof Cover With Floating Buoy", 8990]] },
 ];
 
-const signature = (r?: StoredReceipt) => JSON.stringify(r?.items.map((i) => [i.name, i.windowDays, i.policySource, i.deadline]));
-
 type Order = { store: string; purchasedAt: string; items: [name: string, priceCents: number][]; policy: ReturnPolicy };
 
 /**
@@ -57,21 +55,22 @@ export function recentPurchases(): StoredReceipt[] {
   }));
 }
 
+/** Bump when the built-in set changes: visitors who still only have built-in purchases get the new set once. */
+const SEED_VERSION = "2";
+
 /** Seeds once per browser: only when nothing is stored and it has not been seeded before (deleting everything stays deleted). */
 export function seedIfFirstVisit(): boolean {
   try {
     const current = receiptStore.getSnapshot();
     const onlySeed = current.length > 0 && current.every((r) => r.id.startsWith(SEED_ID_PREFIX));
     if (onlySeed) {
-      // Refresh stale built-in copies (e.g. after a wording update) without restoring ones the visitor deleted.
-      const fresh = new Map(recentPurchases().map((r) => [r.id, r]));
-      const stale = current.some((r) => signature(r) !== signature(fresh.get(r.id)));
-      if (!stale) return false;
-      receiptStore.write(current.map((r) => fresh.get(r.id) ?? r));
+      if (localStorage.getItem(SEEDED_KEY) === SEED_VERSION) return false;
+      localStorage.setItem(SEEDED_KEY, SEED_VERSION);
+      receiptStore.write(recentPurchases());
       return true;
     }
     if (localStorage.getItem(SEEDED_KEY) || current.length > 0) return false;
-    localStorage.setItem(SEEDED_KEY, "1");
+    localStorage.setItem(SEEDED_KEY, SEED_VERSION);
   } catch {
     return false;
   }

@@ -22,7 +22,7 @@ describe("seedIfFirstVisit", () => {
   it("seeds an empty browser once, and never again after the visitor clears it", () => {
     expect(seedIfFirstVisit()).toBe(true);
     expect(receiptStore.getSnapshot()).toHaveLength(10);
-    expect(localStorage.getItem(SEEDED_KEY)).toBe("1");
+    expect(localStorage.getItem(SEEDED_KEY)).toBe("2");
     receiptStore.clear();
     expect(seedIfFirstVisit()).toBe(false);
     expect(receiptStore.getSnapshot()).toHaveLength(0);
@@ -34,12 +34,12 @@ describe("seedIfFirstVisit", () => {
     expect(receiptStore.getSnapshot()).toHaveLength(1);
   });
 
-  it("refreshes stale built-in copies but does not bring back ones the visitor deleted", () => {
-    const [first, second] = recentPurchases();
-    receiptStore.write([{ ...first!, items: first!.items.map((i) => ({ ...i, name: "old wording", windowDays: 30 })) }, second!]);
+  it("upgrades a browser that only has an older built-in set, once", () => {
+    receiptStore.write(recentPurchases().slice(0, 5));
+    localStorage.setItem(SEEDED_KEY, "1");
     expect(seedIfFirstVisit()).toBe(true);
-    expect(receiptStore.getSnapshot()).toHaveLength(2);
-    expect(receiptStore.getSnapshot()[0]!.items[0]!.name).not.toBe("old wording");
+    expect(receiptStore.getSnapshot()).toHaveLength(10);
     expect(seedIfFirstVisit()).toBe(false);
   });
+
 });

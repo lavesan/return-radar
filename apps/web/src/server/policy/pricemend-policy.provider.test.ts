@@ -76,4 +76,11 @@ describe("PricemendPolicyProvider", () => {
     await assertion;
     vi.useRealTimers();
   });
+
+  it("uses the effective deadline when a holiday extension replaces the window, and says what the usual one would be", async () => {
+    const { impl } = fake({ "/v1/search": { body: SEARCH }, "/v1/deadline": { body: { ...TARGET, window_days: 14, deadline: "2027-01-08", standard_deadline: "2026-12-29", window_source: "holiday_extension" } } });
+    const policy = await new PricemendPolicyProvider("k", impl).lookup("Target", "2026-12-15");
+    expect(policy).toMatchObject({ windowDays: 14, deadline: "2027-01-08" });
+    expect(policy.note).toMatch(/usual deadline would be 2026-12-29/);
+  });
 });

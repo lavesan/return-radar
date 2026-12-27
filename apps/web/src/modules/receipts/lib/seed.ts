@@ -27,7 +27,7 @@ type Order = { store: string; purchasedAt: string; items: [name: string, priceCe
  * on 2026-12-27 for these exact purchase dates — kept as data so opening the app costs no API calls.
  */
 const PRICEMEND_ORDERS: Order[] = [
-  { store: "Apple", purchasedAt: "2026-12-15", items: [["AirPods Pro", 24900]], policy: { windowDays: 14, deadline: "2026-12-29", source: "pricemend", confidence: "confirmed", note: "Apple Store's policy according to Pricemend (source: confirmed)." } },
+  { store: "Apple", purchasedAt: "2026-12-15", items: [["AirPods Pro", 24900]], policy: { windowDays: 14, deadline: "2027-01-08", source: "pricemend", confidence: "confirmed", note: "Apple Store's policy according to Pricemend (source: confirmed). Holiday extension: the usual deadline would be 2026-12-29." } },
   { store: "Best Buy", purchasedAt: "2026-12-10", items: [["27-inch 4K monitor", 32999], ["Mechanical keyboard", 8999]], policy: { windowDays: 15, deadline: "2027-01-15", source: "pricemend", confidence: "confirmed", note: "Best Buy's policy according to Pricemend (source: confirmed). Holiday extension: purchases 2026-10-30 to 2026-12-31 can be returned until 2027-01-15." } },
   { store: "Nike", purchasedAt: "2026-12-12", items: [["Pegasus 41 running shoes", 13000]], policy: { windowDays: 60, deadline: "2027-02-10", source: "pricemend", confidence: "estimated", note: "Nike's policy according to Pricemend (source: sourced)." } },
   { store: "Target", purchasedAt: "2026-12-18", items: [["Wireless headphones", 4999], ["Cookware set", 8900]], policy: { windowDays: 90, deadline: "2027-03-18", source: "pricemend", confidence: "estimated", note: "Target's policy according to Pricemend (source: sourced)." } },
@@ -56,7 +56,7 @@ export function recentPurchases(): StoredReceipt[] {
 }
 
 /** Bump when the built-in set changes: visitors who still only have built-in purchases get the new set once. */
-const SEED_VERSION = "2";
+const SEED_VERSION = "3";
 
 /** Seeds once per browser: only when nothing is stored and it has not been seeded before (deleting everything stays deleted). */
 export function seedIfFirstVisit(): boolean {

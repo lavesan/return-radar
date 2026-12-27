@@ -15,7 +15,10 @@ export interface DeadlineResponse {
   applies: boolean;
   /** Return deadline; when `no_return_deadline` is true this is only the price-adjustment window. */
   deadline: string | null;
+  /** The deadline without any holiday extension. */
   standard_deadline?: string | null;
+  /** `policy`, `season`, `holiday_extension`… — where the effective `deadline` came from. */
+  window_source?: string | null;
   window_days: number | null;
   confidence: string;
   season?: { purchase_from?: string; purchase_to?: string; claim_by?: string } | null;
@@ -121,10 +124,17 @@ export class PricemendPolicyProvider implements PolicyProvider {
         note: `${r.name} states no return deadline — no cut-off date.`,
       };
     }
-    const season = r.season?.claim_by ? ` Holiday extension: purchases ${r.season.purchase_from ?? ""} to ${r.season.purchase_to ?? ""} can be returned until ${r.season.claim_by}.` : "";
+    const seasonal = r.season?.claim_by
+      ? ` Holiday extension: purchases ${r.season.purchase_from ?? ""} to ${r.season.purchase_to ?? ""} can be returned until ${r.season.claim_by}.`
+      : "";
+    const extended =
+      !seasonal && r.window_source === "holiday_extension" && r.standard_deadline && r.deadline && r.deadline > r.standard_deadline
+        ? ` Holiday extension: the usual deadline would be ${r.standard_deadline}.`
+        : "";
+    const season = seasonal || extended;
     return {
       windowDays: r.window_days,
-      deadline: r.standard_deadline ?? r.deadline,
+      deadline: r.deadline ?? r.standard_deadline,
       source: "pricemend",
       confidence: this.confidence(r.confidence),
       note: `${r.name}'s policy according to Pricemend (source: ${r.confidence}).${season}`,

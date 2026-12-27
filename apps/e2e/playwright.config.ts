@@ -20,7 +20,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     // No key on purpose: e2e never calls Pricemend — the demo fixtures answer, so tests are offline and free.
-    env: { PRICEMEND_API_KEY: "", NEXT_DIST_DIR: ".next-e2e" },
+    env: { PRICEMEND_API_KEY: "", NEXT_DIST_DIR: ".next-e2e", NEXT_PUBLIC_DEMO_SEED: "0" },
     stdout: "pipe",
   },
 });

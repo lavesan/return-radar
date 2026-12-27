@@ -2,11 +2,15 @@
 
 import type { ReactNode } from "react";
 import { ThemeProvider, ToastProvider } from "@repo/ui";
+import { SeedOnFirstVisit } from "@/modules/receipts";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider>
-      <ToastProvider>{children}</ToastProvider>
+      <ToastProvider>
+        <SeedOnFirstVisit />
+        {children}
+      </ToastProvider>
     </ThemeProvider>
   );
 }

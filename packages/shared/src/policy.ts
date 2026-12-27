@@ -25,3 +25,14 @@ export function statutoryFallback(): ReturnPolicy {
     note: "Direito de arrependimento (CDC art. 49): 7 dias para compras fora da loja.",
   };
 }
+
+/**
+ * Mercado Livre's own statement, quoted from its order e-mail (26/12/2026): "Você poderá devolver os produtos até 30 dias
+ * após o recebimento". Shared so the server lookup and the built-in recent purchases tell the same story.
+ */
+export const MERCADO_LIVRE_POLICY: ReturnPolicy = {
+  windowDays: 30,
+  source: "store",
+  confidence: "confirmed",
+  note: '30 dias após o RECEBIMENTO (e-mail de compra do Mercado Livre: "Você poderá devolver os produtos até 30 dias após o recebimento"). Contado aqui a partir da data da compra — estimativa conservadora: o prazo real termina depois, na data de entrega + 30 dias.',
+};

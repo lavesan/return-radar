@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Button, Card, EmptyState, SegmentedControl, SkeletonRows, useToast } from "@repo/ui";
 import { useItems } from "../hooks/useReceipts";
+import { SEED_ID_PREFIX } from "../lib/seed";
 import { useLoadExamples } from "../hooks/useLoadExamples";
 import { useRemoveReceipt } from "../hooks/useRemoveReceipt";
 import { filterItems, parseFilter, summarize, type DeadlineFilter } from "../lib/filters";
@@ -43,6 +44,11 @@ export function DeadlinesScreen() {
       <div>
         <h1 className="text-xl font-semibold tracking-tight text-foreground">Prazos de devolução</h1>
         <p className="mt-1 text-sm text-muted-foreground">O último dia para devolver cada item, do mais urgente ao mais tranquilo.</p>
+        {items?.some((i) => i.receiptId.startsWith(SEED_ID_PREFIX)) ? (
+          <p className="mt-2 text-xs text-subtle-foreground">
+            Começa com as 5 compras mais recentes do autor no Mercado Livre. Exclua-as e adicione as suas — tudo fica só no seu navegador.
+          </p>
+        ) : null}
       </div>
 
       <DeadlineKpis summary={summary} loading={loading} />

@@ -24,3 +24,7 @@ Without a key the app uses built-in demo policies. Every item shows its source a
 Import the repo, set **Root Directory** to `apps/web` (the included `vercel.json` handles install/build for the monorepo) and add `PRICEMEND_API_KEY` as an environment variable. No database, nothing else to provision.
 
 Contributor/agent contract: [`AGENTS.md`](AGENTS.md). Design: [`docs/design-system.md`](docs/design-system.md).
+
+## MCP
+
+Return Radar talks to Pricemend through its **MCP server** (`https://pricemend.com/mcp`, tools `find_store` and `return_deadline`), and falls back to the REST API if MCP is unavailable. It also exposes its own MCP endpoint at `/api/mcp` with a `return_deadline` tool, so any MCP client (Claude, for example) can ask it for a return deadline.

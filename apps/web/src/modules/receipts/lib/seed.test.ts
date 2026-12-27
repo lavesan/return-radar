@@ -33,4 +33,13 @@ describe("seedIfFirstVisit", () => {
     expect(seedIfFirstVisit()).toBe(false);
     expect(receiptStore.getSnapshot()).toHaveLength(1);
   });
+
+  it("refreshes stale built-in copies but does not bring back ones the visitor deleted", () => {
+    const [first, second] = recentPurchases();
+    receiptStore.write([{ ...first!, items: first!.items.map((i) => ({ ...i, name: "old wording", windowDays: 30 })) }, second!]);
+    expect(seedIfFirstVisit()).toBe(true);
+    expect(receiptStore.getSnapshot()).toHaveLength(2);
+    expect(receiptStore.getSnapshot()[0]!.items[0]!.name).not.toBe("old wording");
+    expect(seedIfFirstVisit()).toBe(false);
+  });
 });

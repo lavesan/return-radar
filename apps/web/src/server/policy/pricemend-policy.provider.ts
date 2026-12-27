@@ -18,7 +18,7 @@ interface DeadlineResponse {
   standard_deadline?: string | null;
   window_days: number | null;
   confidence: string;
-  season?: string | null;
+  season?: { purchase_from?: string; purchase_to?: string; claim_by?: string } | null;
   note?: string | null;
   no_return_deadline?: boolean;
 }
@@ -85,7 +85,7 @@ export class PricemendPolicyProvider implements PolicyProvider {
         note: `${r.name} states no return deadline — no cut-off date.`,
       };
     }
-    const season = r.season ? ` Extended seasonal deadline: ${r.season}.` : "";
+    const season = r.season?.claim_by ? ` Holiday extension: purchases ${r.season.purchase_from ?? ""} to ${r.season.purchase_to ?? ""} can be returned until ${r.season.claim_by}.` : "";
     return {
       windowDays: r.window_days,
       deadline: r.standard_deadline ?? r.deadline,

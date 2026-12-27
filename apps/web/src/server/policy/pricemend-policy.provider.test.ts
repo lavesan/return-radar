@@ -30,10 +30,10 @@ describe("PricemendPolicyProvider", () => {
   });
 
   it("marks a record Pricemend calls confirmed as confirmed, and mentions a seasonal extension", async () => {
-    const { impl } = fake({ "/v1/search": { body: SEARCH }, "/v1/deadline": { body: { ...TARGET, confidence: "confirmed", season: "holiday returns" } } });
+    const { impl } = fake({ "/v1/search": { body: SEARCH }, "/v1/deadline": { body: { ...TARGET, confidence: "confirmed", season: { purchase_from: "2026-10-30", purchase_to: "2026-12-31", claim_by: "2027-01-15" } } } });
     const policy = await new PricemendPolicyProvider("k", impl).lookup("Target", "2026-12-01");
     expect(policy.confidence).toBe("confirmed");
-    expect(policy.note).toMatch(/holiday returns/);
+    expect(policy.note).toMatch(/Holiday extension.*2027-01-15/);
   });
 
   it("answers 'no deadline' for a store that publishes no return window (never the price-adjustment date)", async () => {

@@ -3,10 +3,10 @@ import { receiptStore } from "./receipt-store";
 import { recentPurchases, seedIfFirstVisit, SEEDED_KEY } from "./seed";
 
 describe("recentPurchases", () => {
-  it("is five Mercado Livre orders carrying the statutory estimate (Brazil is outside Pricemend) and no personal data", () => {
+  it("is five Mercado Livre orders plus five Pricemend-covered ones, the first carrying the statutory estimate (Brazil is outside Pricemend) and no personal data", () => {
     const orders = recentPurchases();
-    expect(orders).toHaveLength(5);
-    expect(orders.every((o) => o.store === "Mercado Livre")).toBe(true);
+    expect(orders).toHaveLength(10);
+    expect(orders.filter((o) => o.store === "Mercado Livre")).toHaveLength(5);
     expect(orders[0]!.items[0]).toMatchObject({ windowDays: 7, deadline: "2027-01-02", policySource: "statutory", policyConfidence: "estimated" });
     const json = JSON.stringify(orders);
     expect(json).not.toMatch(/Vitória|CNPJ|Mastercard|@|\d{8,}/);
@@ -21,7 +21,7 @@ describe("recentPurchases", () => {
 describe("seedIfFirstVisit", () => {
   it("seeds an empty browser once, and never again after the visitor clears it", () => {
     expect(seedIfFirstVisit()).toBe(true);
-    expect(receiptStore.getSnapshot()).toHaveLength(5);
+    expect(receiptStore.getSnapshot()).toHaveLength(10);
     expect(localStorage.getItem(SEEDED_KEY)).toBe("1");
     receiptStore.clear();
     expect(seedIfFirstVisit()).toBe(false);

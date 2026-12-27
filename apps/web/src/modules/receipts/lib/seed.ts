@@ -41,7 +41,17 @@ export function recentPurchases(): StoredReceipt[] {
 /** Seeds once per browser: only when nothing is stored and it has not been seeded before (deleting everything stays deleted). */
 export function seedIfFirstVisit(): boolean {
   try {
-    if (localStorage.getItem(SEEDED_KEY) || receiptStore.getSnapshot().length > 0) return false;
+    const current = receiptStore.getSnapshot();
+    const onlySeed = current.length > 0 && current.every((r) => r.id.startsWith(SEED_ID_PREFIX));
+    if (onlySeed) {
+      // Refresh stale built-in copies (e.g. after a wording update) without restoring ones the visitor deleted.
+      const fresh = new Map(recentPurchases().map((r) => [r.id, r]));
+      const stale = current.some((r) => JSON.stringify(r.items.map((i) => i.name)) !== JSON.stringify(fresh.get(r.id)?.items.map((i) => i.name)));
+      if (!stale) return false;
+      receiptStore.write(current.map((r) => fresh.get(r.id) ?? r));
+      return true;
+    }
+    if (localStorage.getItem(SEEDED_KEY) || current.length > 0) return false;
     localStorage.setItem(SEEDED_KEY, "1");
   } catch {
     return false;

@@ -21,7 +21,7 @@ export function ItemRow({ item, onOpen }: ItemRowProps) {
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium text-foreground">{item.name}</p>
         <p className="mt-0.5 truncate text-xs text-muted-foreground">
-          {item.store} · comprado em {formatDate(item.purchasedAt, true)}
+          {item.store} · purchased {formatDate(item.purchasedAt, true)}
           <span className="font-mono tabular-nums sm:hidden"> · {formatMoney(item.priceCents)}</span>
         </p>
       </div>

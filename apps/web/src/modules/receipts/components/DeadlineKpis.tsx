@@ -36,7 +36,7 @@ export function DeadlineKpis({ summary, loading = false }: DeadlineKpisProps) {
         iconTone="warning"
         label="Due in 7 days"
         value={<span className="font-mono tabular-nums">{s.within7}</span>}
-        hint={s.nextName ? `o primeiro: ${s.nextName}` : "nada por perto"}
+        hint={s.nextName ? `first: ${s.nextName}` : "nothing close"}
       />
       <StatTile
         variant="kpi"

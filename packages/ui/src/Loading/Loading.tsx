@@ -4,7 +4,7 @@ import { cn } from "../lib/cn";
 export interface LoadingProps {
   /** `sm` (16px) cabe dentro de botão/linha; `md` (32px, padrão) é o do meio de um bloco; `lg` (48px) pra tela inteira. */
   size?: "sm" | "md" | "lg";
-  /** Texto curto abaixo do spinner (ex.: "Carregando save points…"). Também vira o nome acessível. */
+  /** Texto curto abaixo do spinner (ex.: "Loading save points…"). Também vira o nome acessível. */
   label?: string;
   /** `block` (padrão): ocupa a largura do bloco e centraliza (horizontal e vertical) com uma altura mínima, pra ficar no
    * meio do espaço que o conteúdo vai ocupar. `inline`: só o ícone (e o texto, se tiver) na linha, pra sentinel de
@@ -26,10 +26,10 @@ const BLOCK_MIN_HEIGHT = { sm: "min-h-12", md: "min-h-32", lg: "min-h-48" } as c
 /**
  * O indicador de carregamento do app inteiro (Valdery, 06/10/2026: "um loading bonitinho girando sem parar até
  * terminar, centralizado no bloco onde ele estiver"). Todo lugar que espera uma chamada de API usa isto — nunca um
- * "Carregando…" solto nem um bloco vazio. Placeholder com a forma do conteúdo (lista, cartão) continua sendo o
+ * "Loading…" solto nem um bloco vazio. Placeholder com a forma do conteúdo (lista, cartão) continua sendo o
  * `Skeleton`; aqui é o spinner.
  *
- * Acessível: `role="status"` + `aria-live="polite"` + `aria-label` (o `label`, ou "Carregando"). Com
+ * Acessível: `role="status"` + `aria-live="polite"` + `aria-label` (o `label`, ou "Loading"). Com
  * `prefers-reduced-motion` o giro vira um pulso suave. Cores pelos tokens (`border-accent`), então funciona no claro e
  * no escuro.
  */
@@ -43,7 +43,7 @@ export function Loading({ size = "md", label, fill = "block", delayMs = 150, cla
 
   const block = fill === "block";
   // `inline` é sempre um `<span>` (nunca `<div>`) — precisa valer dentro de uma linha de texto
-  // (`<p>…<Loading fill="inline" /> Carregando mais…</p>`); um `<div>` dentro de `<p>` é HTML
+  // (`<p>…<Loading fill="inline" /> Loading mais…</p>`); um `<div>` dentro de `<p>` é HTML
   // inválido e o navegador reparenta a árvore, quebrando o layout (achado real: console error "In
   // HTML, <div> cannot be a descendant of <p>" nas stories antes deste fix).
   const Tag = block ? "div" : "span";
@@ -57,7 +57,7 @@ export function Loading({ size = "md", label, fill = "block", delayMs = 150, cla
     <Tag
       role="status"
       aria-live="polite"
-      aria-label={label ?? "Carregando"}
+      aria-label={label ?? "Loading"}
       data-testid="loading"
       data-size={size}
       className={cn(

@@ -26,8 +26,8 @@ export const Default: Story = {
   },
 };
 export const Secondary: Story = { args: { variant: "secondary", children: "Anexar", icon: <Paperclip size={14} aria-hidden /> } };
-export const Ghost: Story = { args: { variant: "ghost", children: "Cancelar" } };
-export const Danger: Story = { args: { variant: "danger", children: "Excluir" } };
+export const Ghost: Story = { args: { variant: "ghost", children: "Cancel" } };
+export const Danger: Story = { args: { variant: "danger", children: "Delete" } };
 export const Link: Story = { args: { variant: "link", size: "inline", children: "voltar para a atual" } };
 export const Subtle: Story = { args: { variant: "subtle", size: "inline", children: "corrigir" } };
 export const Loading: Story = {

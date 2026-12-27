@@ -13,17 +13,17 @@ export function ReceiptsScreen() {
       <h1 className="text-xl font-semibold tracking-tight text-foreground">Recibos</h1>
       <Card flush>
         {receipts === null ? (
-          <SkeletonRows rows={4} label="Carregando recibos" />
+          <SkeletonRows rows={4} label="Loading receipts" />
         ) : receipts.length === 0 ? (
-          <EmptyState icon={<ReceiptIcon size={22} />} title="Nenhum recibo salvo" description="Use “Adicionar recibo” para colar o texto de uma compra." />
+          <EmptyState icon={<ReceiptIcon size={22} />} title="No receipts saved" description="Use “Add receipt” to paste the text of a purchase." />
         ) : (
-          <ul aria-label="Recibos">
+          <ul aria-label="Receipts">
             {receipts.map((receipt) => (
               <li key={receipt.id} className="flex items-center justify-between gap-4 border-b border-border px-5 py-3 last:border-b-0">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-foreground">{receipt.store}</p>
                   <p className="text-xs text-muted-foreground">
-                    {formatDate(receipt.purchasedAt)} · {receipt.items.length} {receipt.items.length === 1 ? "item" : "itens"}
+                    {formatDate(receipt.purchasedAt)} · {receipt.items.length} {receipt.items.length === 1 ? "item" : "items"}
                   </p>
                 </div>
                 <span className="font-mono text-[13px] tabular-nums text-foreground">

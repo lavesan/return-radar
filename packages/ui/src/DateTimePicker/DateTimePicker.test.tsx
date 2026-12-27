@@ -43,10 +43,10 @@ describe("DateTimePicker — digitação", () => {
     const spy = vi.fn();
     render(<Harness onChangeSpy={spy} />);
     for (const [typed, message] of [
-      ["310220261000", "Essa data não existe."],
-      ["290220261000", "Essa data não existe."],
-      ["151320261000", "Essa data não existe."],
-      ["150320262500", "Hora inválida (use 00:00 a 23:59)."],
+      ["310220261000", "That date doesn't exist."],
+      ["290220261000", "That date doesn't exist."],
+      ["151320261000", "That date doesn't exist."],
+      ["150320262500", "Invalid time (use 00:00 to 23:59)."],
     ] as const) {
       await userEvent.clear(field());
       await userEvent.type(field(), typed);
@@ -143,13 +143,13 @@ describe("DateTimePicker — digitação", () => {
   it("desabilitado: não digita e o botão do calendário também fica desabilitado", () => {
     render(<Harness disabled />);
     expect(field()).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Abrir calendário", hidden: true })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Open calendar", hidden: true })).toBeDisabled();
   });
 });
 
 /** Mês/Ano do calendário são o `Select` do app (redesign 22/10/2026): o botão tem `data-value`; a lista abre num portal. */
-const monthYear = (name: "Mês" | "Ano") => screen.getByRole("combobox", { name });
-async function pick(name: "Mês" | "Ano", value: string) {
+const monthYear = (name: "Month" | "Year") => screen.getByRole("combobox", { name });
+async function pick(name: "Month" | "Year", value: string) {
   await userEvent.click(monthYear(name));
   const list = await screen.findByRole("listbox", { name });
   const option = list.querySelector(`[role="option"][data-value="${value}"]`);
@@ -162,19 +162,19 @@ describe("DateTimePicker — calendário", () => {
     render(<Harness initial="2026-09-21T14:30" />);
     await userEvent.click(field());
     expect(screen.queryByTestId("datetime-calendar")).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
     expect(await screen.findByTestId("datetime-calendar")).toBeInTheDocument();
-    expect(monthYear("Mês")).toHaveAttribute("data-value", "8");
-    expect(monthYear("Ano")).toHaveAttribute("data-value", "2026");
-    expect(screen.getByLabelText("Hora")).toHaveValue("14");
+    expect(monthYear("Month")).toHaveAttribute("data-value", "8");
+    expect(monthYear("Year")).toHaveAttribute("data-value", "2026");
+    expect(screen.getByLabelText("Time")).toHaveValue("14");
     expect(screen.getByLabelText("Minuto")).toHaveValue("30");
   });
 
   it("escolher um dia mantém a hora que já existe e escreve no campo", async () => {
     const spy = vi.fn();
     render(<Harness initial="2026-09-21T14:30" onChangeSpy={spy} />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
-    await userEvent.click(await screen.findByRole("gridcell", { name: "5 de Setembro de 2026" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
+    await userEvent.click(await screen.findByRole("gridcell", { name: "September 5, 2026" }));
     expect(field()).toHaveValue("05/09/2026 14:30");
     expect(spy).toHaveBeenLastCalledWith("2026-09-05T14:30", "valid");
   });
@@ -182,44 +182,44 @@ describe("DateTimePicker — calendário", () => {
   it("trocar mês e ano nos seletores e escolher um dia de outro ano", async () => {
     const spy = vi.fn();
     render(<Harness initial="2026-09-21T14:30" onChangeSpy={spy} />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
     await screen.findByTestId("datetime-calendar");
-    await pick("Ano", "2024");
-    await pick("Mês", "1"); // fevereiro
-    await userEvent.click(screen.getByRole("gridcell", { name: "29 de Fevereiro de 2024" })); // bissexto existe no calendário
+    await pick("Year", "2024");
+    await pick("Month", "1"); // fevereiro
+    await userEvent.click(screen.getByRole("gridcell", { name: "February 29, 2024" })); // bissexto existe no calendário
     expect(spy).toHaveBeenLastCalledWith("2024-02-29T14:30", "valid");
   });
 
   it("mês anterior e próximo", async () => {
     render(<Harness initial="2026-09-21T14:30" />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
-    await userEvent.click(await screen.findByRole("button", { name: "Mês anterior" }));
-    expect(monthYear("Mês")).toHaveAttribute("data-value", "7");
-    await userEvent.click(screen.getByRole("button", { name: "Próximo mês" }));
-    await userEvent.click(screen.getByRole("button", { name: "Próximo mês" }));
-    expect(monthYear("Mês")).toHaveAttribute("data-value", "9");
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Previous month" }));
+    expect(monthYear("Month")).toHaveAttribute("data-value", "7");
+    await userEvent.click(screen.getByRole("button", { name: "Next month" }));
+    await userEvent.click(screen.getByRole("button", { name: "Next month" }));
+    expect(monthYear("Month")).toHaveAttribute("data-value", "9");
   });
 
   it("dias depois do max ficam desabilitados", async () => {
     render(<Harness initial="2026-09-20T10:00" max="2026-09-21T15:00" />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
-    expect(await screen.findByRole("gridcell", { name: "21 de Setembro de 2026" })).toBeEnabled();
-    expect(screen.getByRole("gridcell", { name: "22 de Setembro de 2026" })).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
+    expect(await screen.findByRole("gridcell", { name: "September 21, 2026" })).toBeEnabled();
+    expect(screen.getByRole("gridcell", { name: "September 22, 2026" })).toBeDisabled();
   });
 
   it("selectableDates: só os dias da lista ficam clicáveis, mesmo dentro de min/max", async () => {
     render(<Harness initial="2026-09-21T10:00" selectableDates={["2026-09-20", "2026-09-22"]} />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
-    expect(await screen.findByRole("gridcell", { name: "20 de Setembro de 2026" })).toBeEnabled();
-    expect(screen.getByRole("gridcell", { name: "21 de Setembro de 2026" })).toBeDisabled();
-    expect(screen.getByRole("gridcell", { name: "22 de Setembro de 2026" })).toBeEnabled();
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
+    expect(await screen.findByRole("gridcell", { name: "September 20, 2026" })).toBeEnabled();
+    expect(screen.getByRole("gridcell", { name: "September 21, 2026" })).toBeDisabled();
+    expect(screen.getByRole("gridcell", { name: "September 22, 2026" })).toBeEnabled();
   });
 
   it("editar a hora no painel atualiza o campo (e recusa hora inválida)", async () => {
     const spy = vi.fn();
     render(<Harness initial="2026-09-21T14:30" onChangeSpy={spy} />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
-    const hour = await screen.findByLabelText("Hora");
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
+    const hour = await screen.findByLabelText("Time");
     await userEvent.clear(hour);
     await userEvent.type(hour, "09");
     expect(field()).toHaveValue("21/09/2026 09:30");
@@ -231,11 +231,11 @@ describe("DateTimePicker — calendário", () => {
   it("'Agora' preenche com o momento atual e 'Limpar' esvazia o campo", async () => {
     const spy = vi.fn();
     render(<Harness onChangeSpy={spy} />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
-    await userEvent.click(await screen.findByRole("button", { name: "Agora" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Now" }));
     expect(spy).toHaveBeenLastCalledWith(expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/), "valid");
     expect(field().value).not.toBe("");
-    await userEvent.click(await screen.findByRole("button", { name: "Limpar" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Clear" }));
     expect(field()).toHaveValue("");
     expect(spy).toHaveBeenLastCalledWith("", "empty");
     await waitFor(() => expect(screen.queryByTestId("datetime-calendar")).not.toBeInTheDocument());
@@ -244,9 +244,9 @@ describe("DateTimePicker — calendário", () => {
   it("'OK' fecha o painel; escolher um dia sem hora ainda usa a hora de agora", async () => {
     const spy = vi.fn();
     render(<Harness onChangeSpy={spy} />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
     const today = new Date();
-    const label = `${today.getDate()} de ${["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"][today.getMonth()]} de ${today.getFullYear()}`;
+    const label = `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
     await userEvent.click(await screen.findByRole("gridcell", { name: label }));
     expect(spy).toHaveBeenLastCalledWith(expect.stringMatching(/T\d{2}:\d{2}$/), "valid");
     await userEvent.click(screen.getByRole("button", { name: "OK" }));
@@ -256,9 +256,9 @@ describe("DateTimePicker — calendário", () => {
   it("withTime={false}: escolher o dia fecha o painel e não mostra hora", async () => {
     const spy = vi.fn();
     render(<Harness withTime={false} initial="2026-09-21" onChangeSpy={spy} />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
-    expect(screen.queryByLabelText("Hora")).not.toBeInTheDocument();
-    await userEvent.click(await screen.findByRole("gridcell", { name: "10 de Setembro de 2026" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
+    expect(screen.queryByLabelText("Time")).not.toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("gridcell", { name: "September 10, 2026" }));
     expect(spy).toHaveBeenLastCalledWith("2026-09-10", "valid");
     await waitFor(() => expect(screen.queryByTestId("datetime-calendar")).not.toBeInTheDocument());
   });
@@ -273,7 +273,7 @@ describe("DateTimePicker — fecha ao clicar fora", () => {
         <p>texto qualquer da tela</p>
       </div>,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
     expect(await screen.findByTestId("datetime-calendar")).toBeInTheDocument();
     await userEvent.click(screen.getByText("texto qualquer da tela"));
     await waitFor(() => expect(screen.queryByTestId("datetime-calendar")).not.toBeInTheDocument());
@@ -287,7 +287,7 @@ describe("DateTimePicker — fecha ao clicar fora", () => {
         <p>texto dentro do modal</p>
       </div>,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
     expect(await screen.findByTestId("datetime-calendar")).toBeInTheDocument();
     await userEvent.click(screen.getByText("texto dentro do modal"));
     await waitFor(() => expect(screen.queryByTestId("datetime-calendar")).not.toBeInTheDocument());
@@ -295,9 +295,9 @@ describe("DateTimePicker — fecha ao clicar fora", () => {
 
   it("clicar DENTRO do calendário não fecha; clicar no próprio campo (pra digitar) fecha o painel", async () => {
     render(<Harness initial="2026-09-21T14:30" />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
     await screen.findByTestId("datetime-calendar");
-    await userEvent.click(monthYear("Ano"));
+    await userEvent.click(monthYear("Year"));
     expect(screen.getByTestId("datetime-calendar")).toBeInTheDocument();
     await userEvent.click(field());
     await waitFor(() => expect(screen.queryByTestId("datetime-calendar")).not.toBeInTheDocument());
@@ -305,9 +305,9 @@ describe("DateTimePicker — fecha ao clicar fora", () => {
 
   it("o botão do calendário alterna: abre e fecha", async () => {
     render(<Harness initial="2026-09-21T14:30" />);
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
     expect(await screen.findByTestId("datetime-calendar")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Abrir calendário" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
     await waitFor(() => expect(screen.queryByTestId("datetime-calendar")).not.toBeInTheDocument());
   });
 });

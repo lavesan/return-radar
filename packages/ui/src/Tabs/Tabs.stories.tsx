@@ -74,7 +74,7 @@ export const Pills: Story = {
         activeKey={key}
         onChange={setKey}
         tabs={[
-          { key: "todos", label: "Todos", content: <p className="text-sm">Todos os alertas</p> },
+          { key: "todos", label: "All", content: <p className="text-sm">Todos os alertas</p> },
           {
             key: "a",
             label: "Em formação",

@@ -15,7 +15,7 @@ describe("Skeleton", () => {
 
   it("SkeletonCard exposes a loading status", () => {
     render(<SkeletonCard />);
-    expect(screen.getByRole("status", { name: "Carregando" })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
   });
 
   it("SkeletonStatTile e SkeletonRows anunciam o carregamento no formato do conteúdo", () => {
@@ -25,7 +25,7 @@ describe("Skeleton", () => {
         <SkeletonRows rows={3} />
       </>,
     );
-    expect(screen.getAllByRole("status", { name: "Carregando" })).toHaveLength(2);
+    expect(screen.getAllByRole("status", { name: "Loading" })).toHaveLength(2);
     expect(screen.getByTestId("skeleton-rows").children).toHaveLength(3);
   });
 });

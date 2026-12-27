@@ -18,13 +18,13 @@ export async function fetchPolicy(store: string, purchasedAt: string, doFetch: F
     const res = await doFetch("/api/policy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ store, purchasedAt }) });
     if (res.status === 429) {
       const body = (await res.json().catch(() => null)) as { error?: string } | null;
-      throw new AddReceiptError(body?.error ?? "Muitas consultas — tente de novo em alguns minutos.");
+      throw new AddReceiptError(body?.error ?? "Too many lookups — try again in a few minutes.");
     }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return (await res.json()) as ReturnPolicy;
   } catch (error) {
     if (error instanceof AddReceiptError) throw error;
-    return { ...statutoryFallback(), note: "Não consegui consultar a política da loja — prazo legal estimado." };
+    return { ...statutoryFallback(), note: "Couldn't look up the store's policy — statutory deadline estimated." };
   }
 }
 
@@ -35,7 +35,7 @@ export async function addReceipt(input: CreateReceiptInput, doFetch?: FetchLike)
   const { store, purchasedAt, text } = checked.data;
   const policy = await fetchPolicy(store, purchasedAt, doFetch);
   const rows = buildItemRows(text, purchasedAt, policy);
-  if (rows.length === 0) throw new AddReceiptError("Não encontrei nenhum item com preço no texto. Cada item deve terminar com o valor (ex.: 39,90).");
+  if (rows.length === 0) throw new AddReceiptError("I couldn't find any item with a price in the text. Each item line must end with its price (e.g. 39.90).");
   const stored: StoredReceipt = {
     id: newId(),
     store,

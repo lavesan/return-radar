@@ -44,7 +44,7 @@ export const Default: Story = {
     // documento inteiro, não no canvas do Storybook.
     const toast = await screen.findByRole("alert");
     await expect(toast).toHaveTextContent("Não foi possível gerar o PDF");
-    await userEvent.click(screen.getByRole("button", { name: "Fechar aviso" }));
+    await userEvent.click(screen.getByRole("button", { name: "Dismiss notice" }));
     await waitFor(() => expect(screen.queryByRole("alert")).not.toBeInTheDocument());
   },
 };

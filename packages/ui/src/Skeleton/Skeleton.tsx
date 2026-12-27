@@ -1,6 +1,6 @@
 import { cn } from "../lib/cn";
 
-/** Bloco cinza com um brilho passando (mockup 10, "Carregando") — no lugar da tela vazia. */
+/** Bloco cinza com um brilho passando (mockup 10, "Loading") — no lugar da tela vazia. */
 export const SHIMMER =
   "animate-[ds-shimmer_1.4s_ease-in-out_infinite] rounded bg-[linear-gradient(90deg,var(--color-neutral-muted)_25%,var(--color-surface)_50%,var(--color-neutral-muted)_75%)] bg-[length:200%_100%]";
 
@@ -28,7 +28,7 @@ export function Skeleton({ className, lines }: SkeletonProps) {
 
 export function SkeletonCard({
   className,
-  label = "Carregando",
+  label = "Loading",
 }: {
   className?: string;
   label?: string;
@@ -53,7 +53,7 @@ export function SkeletonCard({
 /** Cartão de indicador carregando (o formato do `StatTile variant="kpi"`): ícone, rótulo, número e as barrinhas. */
 export function SkeletonStatTile({
   className,
-  label = "Carregando",
+  label = "Loading",
 }: {
   className?: string;
   label?: string;
@@ -82,7 +82,7 @@ export function SkeletonStatTile({
 export function SkeletonRows({
   rows = 6,
   className,
-  label = "Carregando",
+  label = "Loading",
 }: {
   rows?: number;
   className?: string;

@@ -27,22 +27,22 @@ describe("fetchPolicy", () => {
 
 describe("addReceipt", () => {
   it("builds one item per priced line with the policy's deadline and saves in the browser", async () => {
-    const receipt = await addReceipt({ store: "Kabum", purchasedAt: "2026-12-20", text: "Teclado 699,00\nMouse 299,90\nTOTAL 998,90" }, ok(POLICY));
+    const receipt = await addReceipt({ store: "Kabum", purchasedAt: "2026-12-20", text: "Keyboard 699.00\nMouse 299.90\nTOTAL 998.90" }, ok(POLICY));
     expect(receipt.items.map((i) => [i.name, i.priceCents, i.deadline])).toEqual([
-      ["Teclado", 69900, "2026-12-27"],
+      ["Keyboard", 69900, "2026-12-27"],
       ["Mouse", 29990, "2026-12-27"],
     ]);
     expect(receiptStore.getSnapshot()).toHaveLength(1);
   });
 
   it("prefers the deadline the policy computed itself", async () => {
-    const receipt = await addReceipt({ store: "Best Buy", purchasedAt: "2026-12-20", text: "Monitor 229,99" }, ok({ ...POLICY, deadline: "2027-01-15" }));
+    const receipt = await addReceipt({ store: "Best Buy", purchasedAt: "2026-12-20", text: "Monitor 229.99" }, ok({ ...POLICY, deadline: "2027-01-15" }));
     expect(receipt.items[0]!.deadline).toBe("2027-01-15");
   });
 
   it("rejects an invalid date and a text with no priced line, saving nothing", async () => {
-    await expect(addReceipt({ store: "Zara", purchasedAt: "2026-02-31", text: "Camisa 229,90" }, ok(POLICY))).rejects.toThrow(/Data inválida/);
-    await expect(addReceipt({ store: "Zara", purchasedAt: "2026-12-20", text: "texto sem preço algum" }, ok(POLICY))).rejects.toThrow(/nenhum item/);
+    await expect(addReceipt({ store: "Zara", purchasedAt: "2026-02-31", text: "Shirt 229.90" }, ok(POLICY))).rejects.toThrow(/Invalid date/);
+    await expect(addReceipt({ store: "Zara", purchasedAt: "2026-12-20", text: "text with no price at all" }, ok(POLICY))).rejects.toThrow(/any item/);
     expect(receiptStore.getSnapshot()).toHaveLength(0);
   });
 });

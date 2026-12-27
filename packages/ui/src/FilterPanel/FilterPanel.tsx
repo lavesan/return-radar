@@ -24,7 +24,7 @@ export interface FilterPanelProps {
   /** À direita da linha de cima (ordenação, total de itens…). */
   topAside?: ReactNode;
   groups: FilterGroupDef[];
-  /** Quantos filtros do painel estão ligados — "Filtros ativos: N" e o "Filtros (N)" do celular. */
+  /** Quantos filtros do painel estão ligados — "Active filters: N" e o "Filtros (N)" do celular. */
   activeCount: number;
   /** "Limpar": volta os filtros do painel ao padrão (quem chama decide o que manter). */
   onClear: () => void;
@@ -42,11 +42,11 @@ export interface FilterPanelProps {
 /**
  * Barra de filtros do app (Valdery, 20/11/2026 — o padrão aprovado no seletor de carteira, mockup nº 21, aplicado a /padroes,
  * /medias e /analises-historicas): linha de cima com busca e controles principais; painel com GRUPOS rotulados (título pequeno
- * em caixa alta + "i" com a explicação); rodapé "Filtros ativos: N" + "Limpar". Abaixo de `lg` o painel fica atrás de
+ * em caixa alta + "i" com a explicação); rodapé "Active filters: N" + "Limpar". Abaixo de `lg` o painel fica atrás de
  * "Filtros (N)" — menos o grupo `alwaysVisible`. `singleCard` junta tudo numa moldura só. Só apresentação: os controles de
  * cada grupo vêm prontos de quem usa.
  */
-export function FilterPanel({ top, topAside, groups, activeCount, onClear, clearLabel = "Limpar", columnsClassName, testId, singleCard = false, className }: FilterPanelProps) {
+export function FilterPanel({ top, topAside, groups, activeCount, onClear, clearLabel = "Clear", columnsClassName, testId, singleCard = false, className }: FilterPanelProps) {
   const [open, setOpen] = useState(false);
   const tid = (suffix: string) => (testId ? `${testId}-${suffix}` : undefined);
   // Com um grupo `alwaysVisible`, o painel nunca some no celular: quem se esconde são os OUTROS grupos e o rodapé.
@@ -113,7 +113,7 @@ export function FilterPanel({ top, topAside, groups, activeCount, onClear, clear
         </div>
         <div className={cn("mt-3 flex items-center justify-end gap-2 border-t border-border pt-2.5", pinned && closedOnSmall)}>
           <span className="text-[11px] text-muted-foreground" data-testid={tid("active")}>
-            {activeCount === 0 ? "Nenhum filtro ativo" : `Filtros ativos: ${activeCount}`}
+            {activeCount === 0 ? "No active filters" : `Active filters: ${activeCount}`}
           </span>
           <Button variant="secondary" size="xs" disabled={activeCount === 0} onClick={onClear} data-testid={tid("clear")}>
             {clearLabel}

@@ -15,7 +15,7 @@ export function useLoadExamples() {
     try {
       for (const input of exampleReceipts()) await addReceipt(input);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Não foi possível carregar os exemplos.");
+      setError(e instanceof Error ? e.message : "Couldn't load the examples.");
     } finally {
       setPending(false);
     }

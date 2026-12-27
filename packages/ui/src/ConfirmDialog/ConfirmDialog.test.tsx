@@ -14,7 +14,7 @@ describe("ConfirmDialog", () => {
     expect(screen.getByText("detalhe")).toBeInTheDocument();
   });
 
-  it("Cancelar chama onCancel e nunca onConfirm; Confirmar chama onConfirm", async () => {
+  it("Cancel chama onCancel e nunca onConfirm; Confirmar chama onConfirm", async () => {
     const onConfirm = vi.fn();
     const onCancel = vi.fn();
     render(<ConfirmDialog open title="T" description="d" onConfirm={onConfirm} onCancel={onCancel} />);

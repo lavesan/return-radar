@@ -39,7 +39,7 @@ describe("Button", () => {
   });
 
   it("variantes mudam a aparência; ícone aparece antes do texto", () => {
-    const { rerender } = render(<Button variant="danger">Excluir</Button>);
+    const { rerender } = render(<Button variant="danger">Delete</Button>);
     expect(screen.getByRole("button")).toHaveClass("bg-negative");
     rerender(
       <Button variant="secondary" icon={<svg data-testid="ico" />}>

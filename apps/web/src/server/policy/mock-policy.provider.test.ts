@@ -15,7 +15,7 @@ describe("MockPolicyProvider", () => {
   it("answers a known store with its demo window, flagged as an estimate", async () => {
     const policy = await provider.lookup("Amazon");
     expect(policy).toMatchObject({ windowDays: 30, source: "mock", confidence: "estimated" });
-    expect(policy.note).toMatch(/demonstração/i);
+    expect(policy.note).toMatch(/demo deadline/i);
   });
 
   it("matches multi-word stores and a store with a suffix", async () => {
@@ -24,6 +24,6 @@ describe("MockPolicyProvider", () => {
   });
 
   it("falls back to the statutory 7-day window for an unknown store", async () => {
-    expect(await provider.lookup("Loja do Zé")).toMatchObject({ windowDays: 7, source: "statutory", confidence: "estimated" });
+    expect(await provider.lookup("Joe's Store")).toMatchObject({ windowDays: 7, source: "statutory", confidence: "estimated" });
   });
 });

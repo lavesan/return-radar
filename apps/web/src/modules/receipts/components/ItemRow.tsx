@@ -29,10 +29,10 @@ export function ItemRow({ item, onOpen }: ItemRowProps) {
         {formatMoney(item.priceCents)}
       </span>
       <span className="hidden w-24 shrink-0 text-right text-xs text-subtle-foreground md:block">
-        {item.deadline ? `até ${formatDate(item.deadline, true)}` : "sem prazo"}
+        {item.deadline ? `until ${formatDate(item.deadline, true)}` : "no deadline"}
       </span>
       <DeadlinePill daysLeft={item.daysLeft} windowDays={item.windowDays} />
-      <IconButton label={`Ver detalhes de ${item.name}`} icon={<Eye size={16} />} onClick={() => onOpen(item)} />
+      <IconButton label={`View details for ${item.name}`} icon={<Eye size={16} />} onClick={() => onOpen(item)} />
     </li>
   );
 }

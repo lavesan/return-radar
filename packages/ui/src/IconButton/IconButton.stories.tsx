@@ -52,7 +52,7 @@ export const Toggle: Story = {
   },
 };
 
-export const Ghost: Story = { args: { variant: "ghost", label: "Fechar", icon: <X size={14} /> } };
+export const Ghost: Story = { args: { variant: "ghost", label: "Close", icon: <X size={14} /> } };
 
 export const Disabled: Story = {
   args: { disabled: true },

@@ -54,7 +54,7 @@ function Playground({
             onClick={() => setOpen(false)}
             className="text-xs text-muted-foreground"
           >
-            Fechar
+            Close
           </button>
         </div>
         <p className="p-3 text-xs text-muted-foreground">

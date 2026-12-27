@@ -42,7 +42,7 @@ export function DateCalendar({ value, withTime, min, max, selectableDates, onPic
   const [hourDraft, setHourDraft] = useState(hour ?? "");
   const [minuteDraft, setMinuteDraft] = useState(minute ?? "");
   const [syncedTime, setSyncedTime] = useState(time);
-  // O valor mudou por fora (atalho "Agora", data digitada): os campos de hora acompanham. Ajuste na hora do render, sem efeito.
+  // O valor mudou por fora (atalho "Now", data digitada): os campos de hora acompanham. Ajuste na hora do render, sem efeito.
   if (time !== syncedTime) {
     setSyncedTime(time);
     setHourDraft(hour ?? "");
@@ -64,28 +64,28 @@ export function DateCalendar({ value, withTime, min, max, selectableDates, onPic
   return (
     <div className="w-[17.5rem] max-w-full p-3" data-testid="datetime-calendar">
       <div className="mb-2 flex items-center justify-between gap-1">
-        <button type="button" aria-label="Mês anterior" className={navButton} onClick={() => shift(-1)}>
+        <button type="button" aria-label="Previous month" className={navButton} onClick={() => shift(-1)}>
           ‹
         </button>
         <div className="flex items-center gap-1">
           {/* O Select do app (redesign 22/10/2026), não o <select> nativo — a lista abre por cima do calendário, dentro da
               tela, e o Escape fecha só ela. */}
           <Select
-            ariaLabel="Mês"
+            ariaLabel="Month"
             size="sm"
             value={String(view.month)}
             onChange={(m) => setView((v) => ({ ...v, month: Number(m) }))}
             options={MONTH_LABELS.map((label, index) => ({ value: String(index), label }))}
           />
           <Select
-            ariaLabel="Ano"
+            ariaLabel="Year"
             size="sm"
             value={String(view.year)}
             onChange={(y) => setView((v) => ({ ...v, year: Number(y) }))}
             options={years.map((year) => ({ value: String(year), label: String(year) }))}
           />
         </div>
-        <button type="button" aria-label="Próximo mês" className={navButton} onClick={() => shift(1)}>
+        <button type="button" aria-label="Next month" className={navButton} onClick={() => shift(1)}>
           ›
         </button>
       </div>
@@ -98,7 +98,7 @@ export function DateCalendar({ value, withTime, min, max, selectableDates, onPic
         ))}
       </div>
 
-      <div className="grid grid-cols-7 gap-0.5" role="grid" aria-label="Dias do mês">
+      <div className="grid grid-cols-7 gap-0.5" role="grid" aria-label="Days of the month">
         {cells.map((cell) => {
           const iso = `${String(cell.year).padStart(4, "0")}-${two(cell.monthIndex + 1)}-${two(cell.day)}`;
           const isSelected = selected !== null && selected.y === cell.year && selected.m === cell.monthIndex && selected.d === cell.day;
@@ -111,7 +111,7 @@ export function DateCalendar({ value, withTime, min, max, selectableDates, onPic
               role="gridcell"
               disabled={disabled}
               aria-selected={isSelected}
-              aria-label={`${cell.day} de ${MONTH_LABELS[cell.monthIndex]} de ${cell.year}`}
+              aria-label={`${MONTH_LABELS[cell.monthIndex]} ${cell.day}, ${cell.year}`}
               data-date={iso}
               onClick={() => onPickDay(iso)}
               className={cn(
@@ -130,13 +130,13 @@ export function DateCalendar({ value, withTime, min, max, selectableDates, onPic
 
       {withTime && (
         <div className="mt-2 flex items-center gap-1.5 border-t border-border pt-2 text-[11px] text-muted-foreground">
-          <span>Hora</span>
+          <span>Time</span>
           <Input
             size="sm"
             className="w-11 text-center"
             inputMode="numeric"
             maxLength={2}
-            aria-label="Hora"
+            aria-label="Time"
             placeholder="HH"
             value={hourDraft}
             onChange={(e) => {
@@ -168,10 +168,10 @@ export function DateCalendar({ value, withTime, min, max, selectableDates, onPic
       <div className="mt-2 flex items-center justify-between gap-2 border-t border-border pt-2">
         <div className="flex gap-1.5">
           <button type="button" onClick={onNow} className="rounded-md px-2 py-1 text-[11px] text-accent hover:bg-accent-muted">
-            {withTime ? "Agora" : "Hoje"}
+            {withTime ? "Now" : "Today"}
           </button>
           <button type="button" onClick={onClear} className="rounded-md px-2 py-1 text-[11px] text-muted-foreground hover:text-foreground">
-            Limpar
+            Clear
           </button>
         </div>
         <button type="button" onClick={onDone} className="rounded-md border border-accent bg-accent-muted px-3 py-1 text-[11px] font-medium text-foreground">

@@ -5,7 +5,7 @@ import type { ReceiptItem } from "@/modules/receipts/lib/types";
 export const makeItem = (over: Partial<ReceiptItem> = {}): ReceiptItem => ({
   id: "i1",
   receiptId: "r1",
-  name: "Tênis Pegasus",
+  name: "Pegasus sneakers",
   priceCents: 59990,
   store: "Centauro",
   purchasedAt: "2026-12-20",
@@ -14,7 +14,7 @@ export const makeItem = (over: Partial<ReceiptItem> = {}): ReceiptItem => ({
   daysLeft: 25,
   policySource: "mock",
   policyConfidence: "estimated",
-  policyNote: "Prazo de demonstração.",
+  policyNote: "Demo deadline.",
   ...over,
 });
 

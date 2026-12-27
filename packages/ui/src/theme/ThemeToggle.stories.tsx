@@ -23,7 +23,7 @@ type Story = StoryObj<typeof ThemeToggle>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const before = document.documentElement.classList.contains("dark");
-    const button = within(canvasElement).getByRole("button", { name: before ? "Tema claro" : "Tema escuro" });
+    const button = within(canvasElement).getByRole("button", { name: before ? "Light theme" : "Dark theme" });
     await userEvent.click(button);
     await expect(document.documentElement.classList.contains("dark")).toBe(!before);
     await userEvent.click(within(canvasElement).getByRole("button"));

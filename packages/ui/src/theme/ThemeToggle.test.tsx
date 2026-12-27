@@ -23,11 +23,11 @@ describe("ThemeToggle / useTheme", () => {
     );
     expect(screen.getByTestId("theme").textContent).toBe("light");
 
-    await userEvent.click(screen.getByRole("button", { name: /tema escuro/i }));
+    await userEvent.click(screen.getByRole("button", { name: /dark theme/i }));
     expect(screen.getByTestId("theme").textContent).toBe("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
 
-    await userEvent.click(screen.getByRole("button", { name: /tema claro/i }));
+    await userEvent.click(screen.getByRole("button", { name: /light theme/i }));
     expect(screen.getByTestId("theme").textContent).toBe("light");
     expect(document.documentElement.classList.contains("dark")).toBe(false);
   });

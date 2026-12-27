@@ -18,7 +18,7 @@ export interface StatTileProps {
   /** Algo à direita do número (ex.: barrinhas por dia no cartão de indicador — mockups do redesign). */
   trailing?: ReactNode;
   /**
-   * Carregando: o MESMO cartão (mesmo rótulo, mesmas linhas, mesmo tamanho) com brilho no lugar do número, da dica, do
+   * Loading: o MESMO cartão (mesmo rótulo, mesmas linhas, mesmo tamanho) com brilho no lugar do número, da dica, do
    * ícone e do `trailing` — passe valores de exemplo (ex.: `0`) e a altura fica idêntica à do cartão carregado, sem pulo
    * quando o dado chega (Valdery, 22/10/2026: "o skeleton fica menor do que o card quando carregado").
    */
@@ -72,7 +72,7 @@ export function StatTile({
   variant = "default",
   trailing,
   loading = false,
-  loadingLabel = "Carregando",
+  loadingLabel = "Loading",
   className,
 }: StatTileProps) {
   const kpi = variant === "kpi";

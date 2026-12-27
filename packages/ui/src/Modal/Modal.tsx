@@ -22,7 +22,7 @@ export interface ModalProps {
   /** Extras no cabeçalho, antes do X (ex.: um "como isso funciona?" com tooltip). */
   headerActions?: ReactNode;
   children: ReactNode;
-  /** Rodapé fixo (nunca rola com o conteúdo) — os botões de ação (Cancelar/Salvar…). Traga seu
+  /** Rodapé fixo (nunca rola com o conteúdo) — os botões de ação (Cancel/Salvar…). Traga seu
    * próprio `<div className="flex w-full ...">` pra controlar o alinhamento (justify-end,
    * justify-between com um texto de status à esquerda, etc.) — o Modal só dá a borda/padding/
    * posição fixa, não impõe alinhamento. */
@@ -60,7 +60,7 @@ const WIDTH = { sm: "max-w-sm", md: "max-w-lg", lg: "max-w-2xl", xl: "max-w-5xl"
  * portal evita isso não importa de onde o modal for aberto.
  *
  * Cabeçalho e rodapé (se `footer` vier) são fixos DENTRO do painel — só o corpo rola (bug real,
- * 25/09/2026: os botões Cancelar/Salvar do `WhaleAlertMenu` sumiam rolando a lista de moedas; agora
+ * 25/09/2026: os botões Cancel/Salvar do `WhaleAlertMenu` sumiam rolando a lista de moedas; agora
  * o painel inteiro é `flex-col` com `max-h-[85vh]`, cabeçalho e rodapé `shrink-0` e só o corpo tem
  * `overflow-y-auto` — o rodapé nunca fica em cima do conteúdo porque é uma linha própria do flex,
  * não algo sobreposto por cima do scroll).
@@ -154,7 +154,7 @@ export function Modal({
           <div className="flex shrink-0 items-center gap-2">
             {headerActions}
             <IconButton
-              label="Fechar"
+              label="Close"
               onClick={onClose}
               variant="ghost"
               icon={<X size={16} aria-hidden />}

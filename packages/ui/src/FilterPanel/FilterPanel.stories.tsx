@@ -42,9 +42,9 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     await userEvent.click(c.getByRole("button", { name: "LONG" }));
-    await expect(c.getByTestId("demo-active")).toHaveTextContent("Filtros ativos: 1");
+    await expect(c.getByTestId("demo-active")).toHaveTextContent("Active filters: 1");
     await userEvent.click(c.getByTestId("demo-clear"));
-    await expect(c.getByTestId("demo-active")).toHaveTextContent("Nenhum filtro ativo");
+    await expect(c.getByTestId("demo-active")).toHaveTextContent("No active filters");
   },
 };
 
@@ -79,7 +79,7 @@ export const SingleCardWithPinnedGroup: Story = {
     await expect(filter).toBeChecked();
     await userEvent.click(filter);
     await expect(filter).not.toBeChecked();
-    await expect(c.getByTestId("pinned-active")).toHaveTextContent("Nenhum filtro ativo");
+    await expect(c.getByTestId("pinned-active")).toHaveTextContent("No active filters");
   },
 };
 

@@ -10,17 +10,17 @@ const ITEMS = [
 ];
 
 describe("filters", () => {
-  it("parseFilter accepts known filters and defaults to todos", () => {
-    expect(parseFilter("7dias")).toBe("7dias");
-    expect(parseFilter("vencidos")).toBe("vencidos");
-    expect(parseFilter("lixo")).toBe("todos");
-    expect(parseFilter(null)).toBe("todos");
+  it("parseFilter accepts known filters and defaults to all", () => {
+    expect(parseFilter("7days")).toBe("7days");
+    expect(parseFilter("expired")).toBe("expired");
+    expect(parseFilter("junk")).toBe("all");
+    expect(parseFilter(null)).toBe("all");
   });
 
   it("filterItems filters by tab", () => {
-    expect(filterItems(ITEMS, "todos")).toHaveLength(4);
-    expect(filterItems(ITEMS, "7dias").map((i) => i.id)).toEqual(["a"]);
-    expect(filterItems(ITEMS, "vencidos").map((i) => i.id)).toEqual(["c"]);
+    expect(filterItems(ITEMS, "all")).toHaveLength(4);
+    expect(filterItems(ITEMS, "7days").map((i) => i.id)).toEqual(["a"]);
+    expect(filterItems(ITEMS, "expired").map((i) => i.id)).toEqual(["c"]);
   });
 
   it("summarize counts open, soon and expired items, the open value and the next deadline", () => {

@@ -70,7 +70,7 @@ describe("PromptDialog", () => {
     expect(onConfirm).toHaveBeenCalledWith("nome");
   });
 
-  it("Cancelar, o fundo e Escape chamam onCancel e nunca onConfirm", async () => {
+  it("Cancel, o fundo e Escape chamam onCancel e nunca onConfirm", async () => {
     const onConfirm = vi.fn();
     const onCancel = vi.fn();
     render(<PromptDialog {...base} open defaultValue="x" onConfirm={onConfirm} onCancel={onCancel} />);

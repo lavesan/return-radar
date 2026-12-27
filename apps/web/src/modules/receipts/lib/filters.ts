@@ -1,19 +1,19 @@
 import { SOON_DAYS, urgencyOf } from "@repo/shared";
 import type { ReceiptItem } from "./types";
 
-export type DeadlineFilter = "todos" | "7dias" | "vencidos";
+export type DeadlineFilter = "all" | "7days" | "expired";
 
-export const FILTERS: DeadlineFilter[] = ["todos", "7dias", "vencidos"];
+export const FILTERS: DeadlineFilter[] = ["all", "7days", "expired"];
 
 export function parseFilter(value: string | null): DeadlineFilter {
-  return FILTERS.includes(value as DeadlineFilter) ? (value as DeadlineFilter) : "todos";
+  return FILTERS.includes(value as DeadlineFilter) ? (value as DeadlineFilter) : "all";
 }
 
 const isOpen = (i: ReceiptItem) => i.daysLeft !== null && i.daysLeft >= 0;
 
 export function filterItems(items: ReceiptItem[], filter: DeadlineFilter): ReceiptItem[] {
-  if (filter === "7dias") return items.filter((i) => i.daysLeft !== null && i.daysLeft >= 0 && i.daysLeft <= 7);
-  if (filter === "vencidos") return items.filter((i) => i.daysLeft !== null && i.daysLeft < 0);
+  if (filter === "7days") return items.filter((i) => i.daysLeft !== null && i.daysLeft >= 0 && i.daysLeft <= 7);
+  if (filter === "expired") return items.filter((i) => i.daysLeft !== null && i.daysLeft < 0);
   return items;
 }
 

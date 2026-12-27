@@ -14,7 +14,7 @@ export interface ParsedReceipt {
 }
 
 const SKIP_LINE =
-  /\b(total|subtotal|sub-total|troco|desconto|frete|cpf|cnpj|cupom|nfc-?e|nota fiscal|pagamento|cart[aã]o|dinheiro|pix|itens?|qtd|vl\.?\s*unit)\b/i;
+  /\b(total|subtotal|sub-total|tax|vat|discount|shipping|change|payment|card|cash|qty|amount|balance|troco|desconto|frete|cpf|cnpj|cupom|nfc-?e|nota fiscal|pagamento|cart[aã]o|dinheiro|pix|itens?|qtd|vl\.?\s*unit)\b/i;
 const PRICE_AT_END = /(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2}|\d+[.,]\d{2})\s*$/;
 const DATE_BR = /\b(\d{2})\/(\d{2})\/(\d{4})\b/;
 const DATE_ISO = /\b(\d{4})-(\d{2})-(\d{2})\b/;

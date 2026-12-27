@@ -8,7 +8,7 @@ export function ThemeToggle() {
   return (
     <IconButton
       onClick={toggle}
-      label={isDark ? "Tema claro" : "Tema escuro"}
+      label={isDark ? "Light theme" : "Dark theme"}
       icon={isDark ? <Moon size={16} aria-hidden /> : <Sun size={16} aria-hidden />}
     />
   );

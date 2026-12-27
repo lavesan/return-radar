@@ -42,7 +42,7 @@ export function DeltaValue({
   return (
     <span
       className={cn("inline-flex items-center tabular-nums", tone, SIZES[size], className)}
-      aria-label={`${direction === "up" ? "alta de" : direction === "down" ? "queda de" : "variação de"} ${spoken} por cento`}
+      aria-label={`${direction === "up" ? "up" : direction === "down" ? "down" : "change of"} ${spoken} percent`}
     >
       <Icon size={size === "lg" ? 16 : 12} aria-hidden />
       {sign}

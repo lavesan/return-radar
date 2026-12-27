@@ -23,7 +23,7 @@ export class BudgetedPolicyProvider implements PolicyProvider {
       this.used = 0;
     }
     if (this.used >= this.maxPerDay) {
-      return { ...statutoryFallback(), note: "Limite diário de consultas à API de políticas atingido — prazo legal estimado." };
+      return { ...statutoryFallback(), note: "Daily policy API lookup limit reached — statutory deadline estimated." };
     }
     this.used += 1;
     return this.inner.lookup(store, purchasedAt);

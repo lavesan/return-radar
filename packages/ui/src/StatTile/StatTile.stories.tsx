@@ -70,7 +70,7 @@ export const Kpi: Story = {
   },
 };
 
-/** Carregando: o mesmo cartão, com brilho no lugar do número — a altura é a mesma do carregado (sem pulo). */
+/** Loading: o mesmo cartão, com brilho no lugar do número — a altura é a mesma do carregado (sem pulo). */
 export const KpiLoading: Story = {
   render: () => {
     const tile = (loading: boolean) => (
@@ -82,7 +82,7 @@ export const KpiLoading: Story = {
         icon={<span>●</span>}
         iconTone="positive"
         loading={loading}
-        loadingLabel="Carregando os indicadores"
+        loadingLabel="Loading os indicadores"
       />
     );
     return (
@@ -94,7 +94,7 @@ export const KpiLoading: Story = {
   },
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await expect(c.getByRole("status", { name: "Carregando os indicadores" })).toBeVisible();
+    await expect(c.getByRole("status", { name: "Loading os indicadores" })).toBeVisible();
     const h = (id: string) => c.getByTestId(id).getBoundingClientRect().height;
     await expect(h("loading")).toBe(h("loaded"));
   },

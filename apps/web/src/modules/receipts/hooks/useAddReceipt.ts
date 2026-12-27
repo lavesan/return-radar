@@ -16,7 +16,7 @@ export function useAddReceipt() {
     try {
       return await addReceipt(input);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Não foi possível salvar o recibo.");
+      setError(e instanceof Error ? e.message : "Couldn't save the receipt.");
       return null;
     } finally {
       setPending(false);

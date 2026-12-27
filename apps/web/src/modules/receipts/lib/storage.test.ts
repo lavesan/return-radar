@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { newId, parseStored, toItems, toReceipt, type StoredReceipt } from "./storage";
 
 const item = (name: string, deadline: string | null) => ({ id: newId(), name, priceCents: 100, windowDays: 7, deadline, policySource: "mock", policyConfidence: "estimated", policyNote: null });
-const receipt = (items: ReturnType<typeof item>[]): StoredReceipt => ({ id: "r1", store: "Loja", purchasedAt: "2026-12-20", createdAt: "x", items });
+const receipt = (items: ReturnType<typeof item>[]): StoredReceipt => ({ id: "r1", store: "Store", purchasedAt: "2026-12-20", createdAt: "x", items });
 
 describe("parseStored", () => {
   it("returns [] for missing, corrupt or wrong-shaped data instead of crashing", () => {
@@ -20,7 +20,7 @@ describe("parseStored", () => {
 describe("toReceipt / toItems", () => {
   it("computes daysLeft from today and carries the receipt's store and date onto each item", () => {
     const r = toReceipt(receipt([item("A", "2026-12-27")]), "2026-12-25");
-    expect(r.items[0]).toMatchObject({ receiptId: "r1", store: "Loja", purchasedAt: "2026-12-20", daysLeft: 2 });
+    expect(r.items[0]).toMatchObject({ receiptId: "r1", store: "Store", purchasedAt: "2026-12-20", daysLeft: 2 });
   });
 
   it("sorts by deadline, unknown last, ties by name", () => {

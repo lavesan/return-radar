@@ -48,8 +48,8 @@ Cartão de crédito 639,70`;
 
 describe("createReceiptSchema", () => {
   it("validates a receipt submission", () => {
-    expect(createReceiptSchema.safeParse({ store: "Zara", purchasedAt: "2026-12-24", text: "Camisa 229,90" }).success).toBe(true);
+    expect(createReceiptSchema.safeParse({ store: "Zara", purchasedAt: "2026-12-24", text: "Shirt 229.90" }).success).toBe(true);
     expect(createReceiptSchema.safeParse({ store: "", purchasedAt: "2026-12-24", text: "x" }).success).toBe(false);
-    expect(createReceiptSchema.safeParse({ store: "Zara", purchasedAt: "2026-13-40", text: "Camisa 1,00" }).success).toBe(false);
+    expect(createReceiptSchema.safeParse({ store: "Zara", purchasedAt: "2026-13-40", text: "Shirt 1.00" }).success).toBe(false);
   });
 });

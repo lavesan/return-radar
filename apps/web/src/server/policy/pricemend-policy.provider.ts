@@ -53,7 +53,7 @@ export class PricemendPolicyProvider implements PolicyProvider {
     if (!id) {
       return {
         ...statutoryFallback(),
-        note: `Loja "${store}" não encontrada no Pricemend (cobertura: EUA, Canadá, Reino Unido, Espanha…, não o Brasil) — prazo legal estimado.`,
+        note: `Store "${store}" not found in Pricemend (coverage: US, Canada, UK, Spain… not Brazil) — statutory deadline estimated.`,
       };
     }
     const key = `${id}|${purchasedAt}`;
@@ -82,16 +82,16 @@ export class PricemendPolicyProvider implements PolicyProvider {
         deadline: null,
         source: "pricemend",
         confidence: this.confidence(r.confidence),
-        note: `${r.name} não declara um prazo de devolução — sem data limite.`,
+        note: `${r.name} states no return deadline — no cut-off date.`,
       };
     }
-    const season = r.season ? ` Prazo estendido da temporada: ${r.season}.` : "";
+    const season = r.season ? ` Extended seasonal deadline: ${r.season}.` : "";
     return {
       windowDays: r.window_days,
       deadline: r.standard_deadline ?? r.deadline,
       source: "pricemend",
       confidence: this.confidence(r.confidence),
-      note: `Política de ${r.name} segundo o Pricemend (fonte: ${r.confidence}).${season}`,
+      note: `${r.name}'s policy according to Pricemend (source: ${r.confidence}).${season}`,
     };
   }
 

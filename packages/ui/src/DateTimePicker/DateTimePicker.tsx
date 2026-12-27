@@ -48,7 +48,7 @@ export interface DateTimePickerProps {
 
 /**
  * Data e hora: um campo que se DIGITA (máscara `DD/MM/AAAA HH:mm`, só os dígitos importam, apagar funciona como em qualquer campo) e um
- * calendário opcional (botão do calendário) com seletores de mês e ano, hora, "Agora" e "Limpar". Só aceita data que EXISTE — 31/02 e
+ * calendário opcional (botão do calendário) com seletores de mês e ano, hora, "Now" e "Limpar". Só aceita data que EXISTE — 31/02 e
  * 29/02 de ano comum são recusados com mensagem, nunca "corrigidos". O calendário só abre pelo botão: digitar nunca é atrapalhado por
  * um painel na frente. Use este componente em TODO campo de data/hora; nunca `<input type="datetime-local">`.
  */
@@ -162,7 +162,7 @@ export function DateTimePicker({
                 type="button"
                 tabIndex={-1}
                 disabled={disabled}
-                aria-label="Abrir calendário"
+                aria-label="Open calendar"
                 className="absolute right-1.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:text-foreground disabled:cursor-not-allowed"
               >
                 <CalendarDays size={14} aria-hidden />

@@ -7,7 +7,7 @@ describe("DocumentedStorePolicyProvider", () => {
     const inner = { lookup: vi.fn() };
     const policy = await new DocumentedStorePolicyProvider(inner).lookup("  Mercado   Livre ", "2026-12-17");
     expect(policy).toMatchObject({ windowDays: 30, source: "store", confidence: "confirmed" });
-    expect(policy.note).toMatch(/RECEBIMENTO/);
+    expect(policy.note).toMatch(/RECEIPT/);
     expect(inner.lookup).not.toHaveBeenCalled();
   });
 

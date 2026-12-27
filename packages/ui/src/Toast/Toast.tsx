@@ -44,7 +44,7 @@ export function Toast({ tone = "neutral", children, onDismiss, durationMs = null
     >
       <Icon size={15} aria-hidden className={cn("mt-0.5 shrink-0", TONE_TEXT[tone])} />
       <p className="flex-1 leading-relaxed">{children}</p>
-      {onDismiss && <IconButton label="Fechar aviso" onClick={onDismiss} variant="ghost" size="xs" icon={<X size={13} aria-hidden />} />}
+      {onDismiss && <IconButton label="Dismiss notice" onClick={onDismiss} variant="ghost" size="xs" icon={<X size={13} aria-hidden />} />}
     </div>
   );
 }

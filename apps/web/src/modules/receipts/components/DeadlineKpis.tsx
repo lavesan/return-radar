@@ -15,18 +15,18 @@ export function DeadlineKpis({ summary, loading = false }: DeadlineKpisProps) {
   const s = summary ?? PLACEHOLDER;
   return (
     <section
-      aria-label="Resumo dos prazos"
+      aria-label="Deadline summary"
       className="scrollbar-none -mx-4 flex snap-x gap-3 overflow-x-auto px-4 py-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4"
     >
       <StatTile
         variant="kpi"
         className="w-44 shrink-0 snap-start sm:w-auto"
         loading={loading}
-        loadingLabel="Carregando resumo"
+        loadingLabel="Loading summary"
         icon={<PackageOpen size={16} />}
-        label="Prazo aberto"
+        label="Open deadlines"
         value={<span className="font-mono tabular-nums">{s.open}</span>}
-        hint={`de ${s.total} ${s.total === 1 ? "item" : "itens"}`}
+        hint={`of ${s.total} ${s.total === 1 ? "item" : "items"}`}
       />
       <StatTile
         variant="kpi"
@@ -34,7 +34,7 @@ export function DeadlineKpis({ summary, loading = false }: DeadlineKpisProps) {
         loading={loading}
         icon={<CalendarClock size={16} />}
         iconTone="warning"
-        label="Vencem em 7 dias"
+        label="Due in 7 days"
         value={<span className="font-mono tabular-nums">{s.within7}</span>}
         hint={s.nextName ? `o primeiro: ${s.nextName}` : "nada por perto"}
       />
@@ -44,9 +44,9 @@ export function DeadlineKpis({ summary, loading = false }: DeadlineKpisProps) {
         loading={loading}
         icon={<Wallet size={16} />}
         iconTone="positive"
-        label="Ainda devolvível"
+        label="Still returnable"
         value={<span className="font-mono tabular-nums">{formatMoney(s.openValueCents)}</span>}
-        hint="soma dos itens abertos"
+        hint="sum of open items"
       />
       <StatTile
         variant="kpi"
@@ -54,9 +54,9 @@ export function DeadlineKpis({ summary, loading = false }: DeadlineKpisProps) {
         loading={loading}
         icon={<CircleAlert size={16} />}
         iconTone={s.expired > 0 ? "negative" : "accent"}
-        label="Venceram"
+        label="Expired"
         value={<span className="font-mono tabular-nums">{s.expired}</span>}
-        hint={s.expired > 0 ? "já passou do prazo" : "nenhum por enquanto"}
+        hint={s.expired > 0 ? "past the deadline" : "none so far"}
       />
     </section>
   );

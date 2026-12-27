@@ -11,7 +11,7 @@ interface AddReceiptSheetProps {
   onClose: () => void;
   onSubmit: (input: CreateReceiptInput) => void;
   submitting?: boolean;
-  /** Error to show under the form (e.g. "nenhum item com preço"). */
+  /** Error to show under the form (e.g. "no item with a price"). */
   error?: string | null;
 }
 
@@ -51,31 +51,31 @@ export function AddReceiptSheet({ open, onClose, onSubmit, submitting = false, e
       onClose={onClose}
       placement="sheet"
       size="md"
-      title="Adicionar recibo"
-      subtitle="Cole o texto da compra: o app acha os itens e o último dia de cada um."
+      title="Add receipt"
+      subtitle="Paste the purchase text: the app finds the items and the last return day for each."
       footer={
         <div className="flex w-full justify-end gap-2">
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            Cancel
           </Button>
           <Button type="submit" form="add-receipt-form" loading={submitting} disabled={!canSubmit}>
-            Salvar recibo
+            Save receipt
           </Button>
         </div>
       }
     >
       <form id="add-receipt-form" className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
-        <Field label="Texto do recibo" error={errors.text?.message}>
-          <Textarea rows={7} placeholder={"Centauro\n20/12/2026\nTênis Nike Pegasus 41   599,90\nMeia esportiva   39,80"} invalid={!!errors.text} {...register("text")} />
+        <Field label="Receipt text" error={errors.text?.message}>
+          <Textarea rows={7} placeholder={"Best Buy\n2026-12-20\nWireless mouse   24.99\nUSB-C cable   12.50"} invalid={!!errors.text} {...register("text")} />
         </Field>
 
         <div aria-live="polite" className="rounded-lg border border-border bg-surface p-3 text-sm">
           {parsed.items.length === 0 ? (
-            <p className="text-muted-foreground">Nenhum item encontrado ainda — cada linha de item deve terminar com o valor (ex.: 39,90).</p>
+            <p className="text-muted-foreground">No items found yet — each item line must end with its price (e.g. 39.90).</p>
           ) : (
             <>
               <p className="mb-2 text-xs font-medium text-muted-foreground">
-                {parsed.items.length} {parsed.items.length === 1 ? "item encontrado" : "itens encontrados"}
+                {parsed.items.length} {parsed.items.length === 1 ? "item found" : "items found"}
               </p>
               <ul className="flex flex-col gap-1">
                 {parsed.items.map((item, index) => (
@@ -90,16 +90,16 @@ export function AddReceiptSheet({ open, onClose, onSubmit, submitting = false, e
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Loja" error={errors.store?.message}>
-            <Input placeholder="Ex.: Amazon" invalid={!!errors.store} {...register("store")} />
+          <Field label="Store" error={errors.store?.message}>
+            <Input placeholder="e.g. Amazon" invalid={!!errors.store} {...register("store")} />
           </Field>
-          <Field label="Data da compra" error={errors.purchasedAt?.message}>
+          <Field label="Purchase date" error={errors.purchasedAt?.message}>
             <Controller
               control={control}
               name="purchasedAt"
               render={({ field }) => (
                 <DateTimePicker
-                  aria-label="Data da compra"
+                  aria-label="Purchase date"
                   withTime={false}
                   max={todayIso()}
                   value={field.value}

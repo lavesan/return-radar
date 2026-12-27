@@ -17,7 +17,7 @@ function callerOf(request: Request): string {
  */
 export async function POST(request: Request): Promise<Response> {
   if (!limiter.take(callerOf(request))) {
-    return Response.json({ error: "Muitas consultas — tente de novo em alguns minutos." }, { status: 429 });
+    return Response.json({ error: "Too many lookups — try again in a few minutes." }, { status: 429 });
   }
   const parsed = policyRequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
@@ -27,6 +27,6 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json(await getPolicyProvider().lookup(parsed.data.store, parsed.data.purchasedAt));
   } catch (error) {
     log.warn(`Policy lookup failed for "${parsed.data.store}":`, error);
-    return Response.json({ ...statutoryFallback(), note: "Serviço de políticas indisponível — prazo legal estimado." });
+    return Response.json({ ...statutoryFallback(), note: "Policy service unavailable — statutory deadline estimated." });
   }
 }

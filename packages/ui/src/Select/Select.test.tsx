@@ -4,7 +4,7 @@ import { describe, it, expect, vi } from "vitest";
 import { Select } from "./Select";
 
 const options = [
-  { value: "all", label: "Todos" },
+  { value: "all", label: "All" },
   { value: "a", label: "Opção A" },
   { value: "b", label: "Opção B" },
 ];
@@ -27,7 +27,7 @@ describe("Select (do app, sem <select> nativo)", () => {
     const onChange = vi.fn();
     render(<Select ariaLabel="teste" value="all" onChange={onChange} options={options} />);
     const list = await open();
-    expect(within(list).getByRole("option", { name: "Todos" })).toHaveAttribute("aria-selected", "true");
+    expect(within(list).getByRole("option", { name: "All" })).toHaveAttribute("aria-selected", "true");
     await userEvent.click(within(list).getByRole("option", { name: "Opção A" }));
     expect(onChange).toHaveBeenCalledWith("a");
     expect(screen.queryByRole("listbox")).toBeNull();

@@ -39,7 +39,7 @@ describe("receiptStore", () => {
     const spy = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
       throw new Error("quota");
     });
-    expect(() => receiptStore.add(make("x"))).toThrow(/armazenamento/);
+    expect(() => receiptStore.add(make("x"))).toThrow(/storage/);
     spy.mockRestore();
   });
 });

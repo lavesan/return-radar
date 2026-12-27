@@ -27,7 +27,7 @@ export class MockPolicyProvider implements PolicyProvider {
       windowDays: hit[1],
       source: "mock",
       confidence: "estimated",
-      note: `Prazo de demonstração (${hit[1]} dias) — dado fictício, não é a política real da loja.`,
+      note: `Demo deadline (${hit[1]} days) — fictional data, not the store's real policy.`,
     };
   }
 }

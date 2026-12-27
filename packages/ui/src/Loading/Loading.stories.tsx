@@ -19,7 +19,7 @@ type Story = StoryObj<typeof Loading>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const status = canvas.getByRole("status", { name: "Carregando" });
+    const status = canvas.getByRole("status", { name: "Loading" });
     await expect(status).toBeVisible();
     await expect(status).toHaveAttribute("aria-live", "polite");
   },
@@ -27,9 +27,9 @@ export const Default: Story = {
 
 /** Com texto abaixo — o texto vira o nome acessível. */
 export const WithLabel: Story = {
-  args: { label: "Carregando save points…" },
+  args: { label: "Loading save points…" },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("status", { name: "Carregando save points…" })).toBeVisible();
+    await expect(within(canvasElement).getByRole("status", { name: "Loading save points…" })).toBeVisible();
   },
 };
 
@@ -37,7 +37,7 @@ export const WithLabel: Story = {
 export const InlineSmall: Story = {
   render: (args) => (
     <p className="text-xs text-muted-foreground">
-      <Loading {...args} /> Carregando mais…
+      <Loading {...args} /> Loading mais…
     </p>
   ),
   args: { size: "sm", fill: "inline" },
@@ -73,7 +73,7 @@ export const LightAndDark: Story = {
           <Loading size="lg" fill="inline" delayMs={0} />
         </div>
         <div className="rounded-md border border-border bg-surface-elevated">
-          <Loading label="Carregando…" delayMs={0} />
+          <Loading label="Loading…" delayMs={0} />
         </div>
       </div>
     </ThemeComparison>

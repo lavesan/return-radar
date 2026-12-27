@@ -7,8 +7,8 @@ import type { ReactNode } from "react";
 import { Button, ThemeToggle, cn } from "@repo/ui";
 
 const NAV = [
-  { href: "/", label: "Prazos", icon: ListChecks },
-  { href: "/recibos", label: "Recibos", icon: Receipt },
+  { href: "/", label: "Deadlines", icon: ListChecks },
+  { href: "/receipts", label: "Receipts", icon: Receipt },
 ];
 
 interface AppShellProps {
@@ -41,15 +41,18 @@ export function AppShell({ onAdd, children }: AppShellProps) {
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[232px_1fr]">
-      <aside className="hidden flex-col gap-6 border-r border-border bg-surface px-4 py-5 lg:flex">
-        <div className="flex items-center gap-2 px-2 text-foreground">
-          <Radar size={20} className="text-accent" aria-hidden />
-          <span className="text-[15px] font-semibold tracking-tight">Return Radar</span>
+      <aside className="hidden flex-col gap-6 border-r border-border bg-surface px-4 py-5 lg:sticky lg:top-0 lg:flex lg:h-screen lg:self-start">
+        <div className="flex items-center justify-between gap-2 px-2 text-foreground">
+          <div className="flex items-center gap-2">
+            <Radar size={20} className="text-accent" aria-hidden />
+            <span className="text-[15px] font-semibold tracking-tight">Return Radar</span>
+          </div>
+          <ThemeToggle />
         </div>
         <Button icon={<Plus size={14} aria-hidden />} onClick={onAdd}>
-          Adicionar recibo
+          Add receipt
         </Button>
-        <nav aria-label="Principal" className="flex flex-col gap-1">
+        <nav aria-label="Main" className="flex flex-col gap-1">
           {NAV.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
@@ -65,10 +68,6 @@ export function AppShell({ onAdd, children }: AppShellProps) {
             </Link>
           ))}
         </nav>
-        <div className="mt-auto flex items-center justify-between px-2 text-xs text-subtle-foreground">
-          <span>Dados só neste navegador</span>
-          <ThemeToggle />
-        </div>
       </aside>
 
       <div className="flex min-w-0 flex-col pb-20 lg:pb-0">
@@ -82,9 +81,9 @@ export function AppShell({ onAdd, children }: AppShellProps) {
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-5 sm:px-6 lg:py-8">{children}</main>
       </div>
 
-      <nav aria-label="Principal (celular)" className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-border bg-surface-elevated px-2 py-1.5 lg:hidden">
+      <nav aria-label="Main (mobile)" className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-border bg-surface-elevated px-2 py-1.5 lg:hidden">
         {mobileLink(NAV[0]!)}
-        <button type="button" onClick={onAdd} aria-label="Adicionar recibo" className="-mt-5 flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-[var(--shadow-accent)]">
+        <button type="button" onClick={onAdd} aria-label="Add receipt" className="-mt-5 flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-[var(--shadow-accent)]">
           <Plus size={22} aria-hidden />
         </button>
         {mobileLink(NAV[1]!)}

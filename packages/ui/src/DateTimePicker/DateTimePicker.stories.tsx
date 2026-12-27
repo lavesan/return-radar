@@ -73,11 +73,11 @@ export const RejectsDatesThatDoNotExist: Story = {
     const c = within(canvasElement);
     const field = c.getByLabelText("Quando entrou");
     await userEvent.type(field, "310220261000"); // 31/02
-    await expect(c.getByRole("alert")).toHaveTextContent("Essa data não existe.");
+    await expect(c.getByRole("alert")).toHaveTextContent("That date doesn't exist.");
     await expect(c.getByTestId("received")).toHaveTextContent("invalid");
     await userEvent.clear(field);
     await userEvent.type(field, "150320262500"); // 25:00
-    await expect(c.getByRole("alert")).toHaveTextContent("Hora inválida");
+    await expect(c.getByRole("alert")).toHaveTextContent("Invalid time");
   },
 };
 
@@ -108,8 +108,8 @@ export const PickingInTheCalendar: Story = {
   render: () => <Playground initial="2026-09-21T14:30" />,
   play: async ({ canvasElement, canvas }) => {
     void canvasElement;
-    await userEvent.click(canvas.getByRole("button", { name: "Abrir calendário" }));
-    const day = await within(document.body).findByRole("gridcell", { name: "5 de Setembro de 2026" });
+    await userEvent.click(canvas.getByRole("button", { name: "Open calendar" }));
+    const day = await within(document.body).findByRole("gridcell", { name: "September 5, 2026" });
     await userEvent.click(day);
     await expect(canvas.getByLabelText("Quando entrou")).toHaveValue("05/09/2026 14:30");
   },
@@ -146,7 +146,7 @@ export const StaysInsideTheScreenInEveryCorner: Story = {
     const canvas = within(canvasElement);
     for (const id of ["topo-esquerda", "topo-direita", "base-esquerda", "base-direita"]) {
       const field = canvas.getByLabelText(id);
-      const button = field.parentElement!.querySelector<HTMLButtonElement>('button[aria-label="Abrir calendário"]')!;
+      const button = field.parentElement!.querySelector<HTMLButtonElement>('button[aria-label="Open calendar"]')!;
       await userEvent.click(button);
       const calendar = await within(document.body).findByTestId("datetime-calendar");
       const panel = calendar.parentElement!.getBoundingClientRect();

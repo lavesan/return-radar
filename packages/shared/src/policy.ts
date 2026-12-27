@@ -22,7 +22,7 @@ export function statutoryFallback(): ReturnPolicy {
     windowDays: STATUTORY_WITHDRAWAL_DAYS,
     source: "statutory",
     confidence: "estimated",
-    note: "Direito de arrependimento (CDC art. 49): 7 dias para compras fora da loja.",
+    note: "Statutory right of withdrawal (Brazil's consumer code, art. 49): 7 days for purchases made outside a store.",
   };
 }
 
@@ -34,5 +34,5 @@ export const MERCADO_LIVRE_POLICY: ReturnPolicy = {
   windowDays: 30,
   source: "store",
   confidence: "confirmed",
-  note: '30 dias após o RECEBIMENTO (e-mail de compra do Mercado Livre: "Você poderá devolver os produtos até 30 dias após o recebimento"). Contado aqui a partir da data da compra — estimativa conservadora: o prazo real termina depois, na data de entrega + 30 dias.',
+  note: '30 days after RECEIPT (Mercado Livre order e-mail: "You can return the products up to 30 days after receiving them"). Counted here from the purchase date — a conservative estimate: the real deadline ends later, at delivery date + 30 days.',
 };

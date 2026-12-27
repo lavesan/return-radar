@@ -6,17 +6,17 @@ describe("Loading", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  it("é um status acessível, polite, com 'Carregando' como nome padrão", () => {
+  it("é um status acessível, polite, com 'Loading' como nome padrão", () => {
     render(<Loading delayMs={0} />);
-    const status = screen.getByRole("status", { name: "Carregando" });
+    const status = screen.getByRole("status", { name: "Loading" });
     expect(status).toHaveAttribute("aria-live", "polite");
     expect(status).toHaveAttribute("data-size", "md");
   });
 
   it("o `label` aparece abaixo e vira o nome acessível", () => {
-    render(<Loading delayMs={0} label="Carregando save points…" />);
-    expect(screen.getByRole("status", { name: "Carregando save points…" })).toBeInTheDocument();
-    expect(screen.getByText("Carregando save points…")).toBeInTheDocument();
+    render(<Loading delayMs={0} label="Loading save points…" />);
+    expect(screen.getByRole("status", { name: "Loading save points…" })).toBeInTheDocument();
+    expect(screen.getByText("Loading save points…")).toBeInTheDocument();
   });
 
   it("só aparece depois do `delayMs` (padrão 150ms); antes disso o bloco reserva a altura sem anunciar nada", () => {

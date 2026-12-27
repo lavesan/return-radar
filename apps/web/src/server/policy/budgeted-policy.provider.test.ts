@@ -11,7 +11,7 @@ describe("BudgetedPolicyProvider", () => {
     await provider.lookup("B", "2026-12-20");
     const over = await provider.lookup("C", "2026-12-20");
     expect(over).toMatchObject({ source: "statutory", confidence: "estimated" });
-    expect(over.note).toMatch(/Limite diário/);
+    expect(over.note).toMatch(/Daily policy API lookup limit/);
     expect(inner.lookup).toHaveBeenCalledTimes(2);
   });
 

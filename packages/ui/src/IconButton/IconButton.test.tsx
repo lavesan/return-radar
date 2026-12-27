@@ -22,9 +22,9 @@ describe("IconButton", () => {
   });
 
   it("mostra o label num tooltip ao passar o mouse e ao focar", async () => {
-    render(<IconButton label="Fechar" icon={<svg />} />);
-    await userEvent.hover(screen.getByRole("button", { name: "Fechar" }));
-    expect(await screen.findByRole("tooltip")).toHaveTextContent("Fechar");
+    render(<IconButton label="Close" icon={<svg />} />);
+    await userEvent.hover(screen.getByRole("button", { name: "Close" }));
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Close");
   });
 
   it("tamanhos e variantes mudam as classes", () => {

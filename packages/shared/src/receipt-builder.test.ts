@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import { statutoryFallback } from "./policy";
 import { buildItemRows } from "./receipt-builder";
 
-const TEXT = "Centauro\nTênis Pegasus 599,90\nMeia 39,80\nTOTAL 639,70";
+const TEXT = "Centauro\nPegasus sneakers 599,90\nMeia 39,80\nTOTAL 639,70";
 
 describe("buildItemRows", () => {
   it("builds one row per item with purchase date + window as the deadline", () => {
     const rows = buildItemRows(TEXT, "2026-12-20", { windowDays: 30, source: "mock", confidence: "estimated", note: "demo" });
     expect(rows).toHaveLength(2);
     expect(rows[0]).toMatchObject({
-      name: "Tênis Pegasus",
+      name: "Pegasus sneakers",
       priceCents: 59990,
       windowDays: 30,
       deadline: "2027-01-19",

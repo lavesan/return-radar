@@ -49,7 +49,7 @@ export const receiptStore = {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
-      throw new Error("Não foi possível salvar no navegador (armazenamento cheio ou bloqueado).");
+      throw new Error("Couldn't save in the browser (storage full or blocked).");
     }
     emit();
   },

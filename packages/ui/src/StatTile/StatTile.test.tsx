@@ -11,9 +11,9 @@ describe("StatTile", () => {
 
   it("renders a delta only when deltaPct is provided", () => {
     const { rerender, container } = render(<StatTile label="l" value="v" />);
-    expect(container.querySelector('[aria-label*="por cento"]')).toBeNull();
+    expect(container.querySelector('[aria-label*="percent"]')).toBeNull();
     rerender(<StatTile label="l" value="v" deltaPct={5} />);
-    expect(screen.getByLabelText(/por cento/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/percent/)).toBeInTheDocument();
   });
 
   it("renders a hint when provided", () => {
@@ -58,10 +58,10 @@ describe("StatTile", () => {
         icon={<svg data-testid="ico" />}
         trailing={<span data-testid="bars">bars</span>}
         loading
-        loadingLabel="Carregando os indicadores"
+        loadingLabel="Loading os indicadores"
       />,
     );
-    const tile = screen.getByRole("status", { name: "Carregando os indicadores" });
+    const tile = screen.getByRole("status", { name: "Loading os indicadores" });
     expect(tile).toHaveAttribute("aria-busy", "true");
     expect(screen.getByText("Alertas na lista")).toBeVisible();
     expect(screen.getByText("0")).toHaveClass("text-transparent");

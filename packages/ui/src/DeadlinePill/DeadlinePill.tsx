@@ -22,16 +22,16 @@ const RADIUS = 8;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export function deadlineAriaLabel(daysLeft: number | null): string {
-  if (daysLeft === null) return "Prazo desconhecido";
-  if (daysLeft < 0) return "Prazo vencido";
-  if (daysLeft === 0) return "Último dia para devolver";
-  return `${daysLeft} ${daysLeft === 1 ? "dia restante" : "dias restantes"}`;
+  if (daysLeft === null) return "Unknown deadline";
+  if (daysLeft < 0) return "Deadline passed";
+  if (daysLeft === 0) return "Last day to return";
+  return `${daysLeft} ${daysLeft === 1 ? "day left" : "days left"}`;
 }
 
 /**
  * The product's signature element: a pill with a thin progress arc and the days left in mono.
  * Tone comes only from semantic tokens (positive → warning → negative → neutral); color is never the only signal —
- * the label always says `12d` / `Hoje` / `Venceu`.
+ * the label always says `12d` / `Hoje` / `Expired`.
  */
 export function DeadlinePill({ daysLeft, windowDays = null, size = "md", className }: DeadlinePillProps) {
   const urgency = urgencyOf(daysLeft);

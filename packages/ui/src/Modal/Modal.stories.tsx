@@ -33,7 +33,7 @@ const body = (
 
 const footer = (
   <div className="flex w-full justify-end gap-2">
-    <Button variant="ghost">Cancelar</Button>
+    <Button variant="ghost">Cancel</Button>
     <Button>Salvar</Button>
   </div>
 );
@@ -47,7 +47,7 @@ export const Default: Story = {
     await expect(screen.getByRole("dialog", { name: "Registrar entrada" })).toBeInTheDocument();
     await userEvent.click(screen.getByText("Preço de entrada"));
     await expect(args.onClose).not.toHaveBeenCalled(); // clicar no painel não fecha
-    await userEvent.click(screen.getByRole("button", { name: "Fechar" }));
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
     await expect(args.onClose).toHaveBeenCalledTimes(1);
   },
 };
@@ -68,7 +68,7 @@ export const RightSheet: Story = {
     const dialog = screen.getByRole("dialog", { name: "DOT · Direções conflitantes" });
     await expect(dialog).toHaveClass("h-full");
     await expect(screen.getByTestId("modal-backdrop")).toHaveAttribute("data-placement", "right");
-    await userEvent.click(screen.getByRole("button", { name: "Fechar" }));
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
     await expect(args.onClose).toHaveBeenCalledTimes(1);
   },
 };

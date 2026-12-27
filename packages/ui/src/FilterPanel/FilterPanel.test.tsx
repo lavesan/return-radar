@@ -15,11 +15,11 @@ describe("FilterPanel", () => {
     expect(screen.getByText("Direção")).toBeInTheDocument();
     expect(screen.getByLabelText("O que é: Direção")).toBeInTheDocument();
     expect(screen.queryByLabelText("O que é: Decisão")).toBeNull();
-    expect(screen.getByTestId("f-active")).toHaveTextContent("Nenhum filtro ativo");
+    expect(screen.getByTestId("f-active")).toHaveTextContent("No active filters");
     expect(screen.getByTestId("f-clear")).toBeDisabled();
     expect(screen.getByTestId("f-toggle")).toHaveTextContent("Filtros");
     rerender(<FilterPanel testId="f" activeCount={2} onClear={onClear} groups={[{ key: "a", title: "Direção", content: <span /> }]} />);
-    expect(screen.getByTestId("f-active")).toHaveTextContent("Filtros ativos: 2");
+    expect(screen.getByTestId("f-active")).toHaveTextContent("Active filters: 2");
     expect(screen.getByTestId("f-toggle")).toHaveTextContent("Filtros (2)");
     await userEvent.click(screen.getByTestId("f-clear"));
     expect(onClear).toHaveBeenCalled();

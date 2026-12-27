@@ -4,48 +4,48 @@ import { expect, test } from "@playwright/test";
 
 test("empty state, then add a receipt by pasting its text and see the deadline", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("Nenhum recibo ainda")).toBeVisible();
+  await expect(page.getByText("No receipts yet")).toBeVisible();
 
-  await page.getByRole("button", { name: "Adicionar recibo" }).first().click();
-  await page.getByLabel("Texto do recibo").fill("Kabum\n20/12/2026\nTeclado MX Keys 699,00\nMouse MX Master 3 649,90\nTOTAL 1348,90");
-  await expect(page.getByText("2 itens encontrados")).toBeVisible();
-  await expect(page.getByLabel("Loja")).toHaveValue("Kabum");
-  await page.getByRole("button", { name: "Salvar recibo" }).click();
+  await page.getByRole("button", { name: "Add receipt" }).first().click();
+  await page.getByLabel("Receipt text").fill("Kabum\n2026-12-20\nMX Keys keyboard 699.00\nMX Master 3 mouse 649.90\nTOTAL 1348.90");
+  await expect(page.getByText("2 items found")).toBeVisible();
+  await expect(page.getByLabel("Store")).toHaveValue("Kabum");
+  await page.getByRole("button", { name: "Save receipt" }).click();
 
-  await expect(page.getByText("2 itens salvos de Kabum.")).toBeVisible();
-  const list = page.getByRole("list", { name: "Itens por prazo" });
-  await expect(list.getByText("Teclado MX Keys")).toBeVisible();
-  await expect(list.getByText("Mouse MX Master 3")).toBeVisible();
-  await expect(list.getByText("até 27/12")).toHaveCount(2);
+  await expect(page.getByText("2 items saved from Kabum.")).toBeVisible();
+  const list = page.getByRole("list", { name: "Items by deadline" });
+  await expect(list.getByText("MX Keys keyboard")).toBeVisible();
+  await expect(list.getByText("MX Master 3 mouse")).toBeVisible();
+  await expect(list.getByText("until Dec 27")).toHaveCount(2);
 });
 
 test("the receipt survives a reload (it lives in the browser)", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Adicionar recibo" }).first().click();
-  await page.getByLabel("Texto do recibo").fill("Amazon\n10/12/2026\nFone Bose QC 1299,00");
-  await page.getByRole("button", { name: "Salvar recibo" }).click();
-  await expect(page.getByText("1 item salvo de Amazon.")).toBeVisible();
+  await page.getByRole("button", { name: "Add receipt" }).first().click();
+  await page.getByLabel("Receipt text").fill("Amazon\n2026-12-10\nBose QC headphones 1299.00");
+  await page.getByRole("button", { name: "Save receipt" }).click();
+  await expect(page.getByText("1 item saved from Amazon.")).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("list", { name: "Itens por prazo" }).getByText("Fone Bose QC")).toBeVisible();
+  await expect(page.getByRole("list", { name: "Items by deadline" }).getByText("Bose QC headphones")).toBeVisible();
 });
 
 test("opens an item, shows where the deadline came from, and deletes the receipt", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Adicionar recibo" }).first().click();
-  await page.getByLabel("Texto do recibo").fill("Amazon\n10/12/2026\nFone Bose QC 1299,00");
-  await page.getByRole("button", { name: "Salvar recibo" }).click();
-  await page.getByRole("button", { name: "Ver detalhes de Fone Bose QC" }).click();
-  await expect(page.getByText("Origem do prazo")).toBeVisible();
-  await expect(page.getByText("estimado")).toBeVisible();
-  await page.getByRole("button", { name: /Excluir recibo/ }).click();
-  await expect(page.getByText("Nenhum recibo ainda")).toBeVisible();
+  await page.getByRole("button", { name: "Add receipt" }).first().click();
+  await page.getByLabel("Receipt text").fill("Amazon\n2026-12-10\nBose QC headphones 1299.00");
+  await page.getByRole("button", { name: "Save receipt" }).click();
+  await page.getByRole("button", { name: "View details for Bose QC headphones" }).click();
+  await expect(page.getByText("Deadline source")).toBeVisible();
+  await expect(page.getByText("estimated")).toBeVisible();
+  await page.getByRole("button", { name: /Delete receipt/ }).click();
+  await expect(page.getByText("No receipts yet")).toBeVisible();
 });
 
 test("the filter lives in the URL", async ({ page }) => {
-  await page.goto("/?prazo=vencidos");
-  await expect(page.getByRole("tab", { name: "Vencidos", selected: true })).toBeVisible();
-  await page.getByRole("tab", { name: "Todos" }).click();
-  await expect(page).not.toHaveURL(/prazo=/);
+  await page.goto("/?filter=expired");
+  await expect(page.getByRole("tab", { name: "Expired", selected: true })).toBeVisible();
+  await page.getByRole("tab", { name: "All" }).click();
+  await expect(page).not.toHaveURL(/filter=/);
 });
 
 test("the policy route validates its input and never exposes a key", async ({ request }) => {

@@ -9,7 +9,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Return Radar",
-  description: "Cole um recibo e veja o último dia para devolver cada item.",
+  description: "Paste a receipt and see the last day to return each item.",
 };
 
 export const viewport: Viewport = { themeColor: "#080e0e" };
@@ -19,7 +19,7 @@ const THEME_INIT = `(function(){try{var s=localStorage.getItem("theme");var t=s|
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body>
         <Script id="theme-init" strategy="beforeInteractive">
           {THEME_INIT}

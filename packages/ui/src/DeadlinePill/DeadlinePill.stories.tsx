@@ -16,7 +16,7 @@ type Story = StoryObj<typeof DeadlinePill>;
 
 export const Plenty: Story = {
   play: async ({ canvasElement }) => {
-    const pill = within(canvasElement).getByRole("img", { name: "12 dias restantes" });
+    const pill = within(canvasElement).getByRole("img", { name: "12 days left" });
     await expect(pill).toHaveTextContent("12d");
   },
 };

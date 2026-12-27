@@ -48,7 +48,7 @@ describe("PricemendPolicyProvider", () => {
     const { impl, calls } = fake({ "/v1/search": { body: { matches: [] } } });
     const policy = await new PricemendPolicyProvider("k", impl).lookup("Magazine Luiza", "2026-12-20");
     expect(policy).toMatchObject({ source: "statutory", confidence: "estimated", windowDays: 7 });
-    expect(policy.note).toMatch(/não o Brasil/);
+    expect(policy.note).toMatch(/not Brazil/);
     expect(calls).toHaveLength(1);
   });
 

@@ -61,15 +61,15 @@ describe("Tabs", () => {
         variant="pills"
         trailing={<span data-testid="extra">filtro</span>}
         tabs={[
-          { key: "a", label: "Todos", content: <p>conteúdo A</p> },
+          { key: "a", label: "All", content: <p>conteúdo A</p> },
           { key: "b", label: "Confirmado", content: <p>conteúdo B</p>, badge: 3 },
         ]}
         activeKey="a"
         onChange={() => {}}
       />,
     );
-    expect(screen.getByRole("tab", { name: "Todos" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tab", { name: "Todos" })).toHaveClass("bg-accent");
+    expect(screen.getByRole("tab", { name: "All" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "All" })).toHaveClass("bg-accent");
     expect(screen.getByTestId("extra")).toBeInTheDocument();
     expect(screen.getByRole("tabpanel")).toHaveTextContent("conteúdo A");
   });

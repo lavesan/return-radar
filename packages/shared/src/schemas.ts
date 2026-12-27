@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { parseIsoDate } from "./deadline";
 
-const isoDate = z.string().refine((v) => parseIsoDate(v) !== null, "Data inválida (use AAAA-MM-DD)");
+const isoDate = z.string().refine((v) => parseIsoDate(v) !== null, "Invalid date (use YYYY-MM-DD)");
 
 export const createReceiptSchema = z.object({
   store: z.string().trim().min(1, "Informe a loja").max(80),

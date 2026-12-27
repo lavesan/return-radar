@@ -26,9 +26,9 @@ function seed() {
       store: "Kabum",
       purchasedAt: "2026-12-01",
       items: [
-        { name: "Fone", priceCents: 34990, deadline: plus(2) },
-        { name: "Tênis", priceCents: 59990, deadline: plus(20) },
-        { name: "Camisa", priceCents: 22990, deadline: plus(-4) },
+        { name: "Headphones", priceCents: 34990, deadline: plus(2) },
+        { name: "Sneakers", priceCents: 59990, deadline: plus(20) },
+        { name: "Shirt", priceCents: 22990, deadline: plus(-4) },
       ],
     },
   ]);
@@ -38,49 +38,49 @@ describe("DeadlinesScreen", () => {
   it("lists items soonest first with pills and the KPI summary", async () => {
     seed();
     renderApp(<DeadlinesScreen />);
-    const list = await screen.findByRole("list", { name: "Itens por prazo" });
-    expect([...list.querySelectorAll("p.truncate.text-sm")].map((p) => p.textContent)).toEqual(["Camisa", "Fone", "Tênis"]);
-    expect(screen.getByRole("region", { name: "Resumo dos prazos" })).toBeInTheDocument();
-    expect(screen.getAllByRole("img", { name: /dia/i }).length).toBeGreaterThan(0);
+    const list = await screen.findByRole("list", { name: "Items by deadline" });
+    expect([...list.querySelectorAll("p.truncate.text-sm")].map((p) => p.textContent)).toEqual(["Shirt", "Headphones", "Sneakers"]);
+    expect(screen.getByRole("region", { name: "Deadline summary" })).toBeInTheDocument();
+    expect(screen.getAllByRole("img", { name: /day/i }).length).toBeGreaterThan(0);
   });
 
   it("applies the filter from the URL and updates the URL when the user switches it", async () => {
     seed();
-    state.search = "prazo=vencidos";
+    state.search = "filter=expired";
     renderApp(<DeadlinesScreen />);
-    expect(await screen.findByText("Camisa")).toBeInTheDocument();
-    expect(screen.queryByText("Fone")).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("tab", { name: "Vencem em 7 dias" }));
-    expect(replace).toHaveBeenCalledWith("/?prazo=7dias");
-    await userEvent.click(screen.getByRole("tab", { name: "Todos" }));
+    expect(await screen.findByText("Shirt")).toBeInTheDocument();
+    expect(screen.queryByText("Headphones")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("tab", { name: "Due in 7 days" }));
+    expect(replace).toHaveBeenCalledWith("/?filter=7days");
+    await userEvent.click(screen.getByRole("tab", { name: "All" }));
     expect(replace).toHaveBeenCalledWith("/");
   });
 
   it("explains an empty filter and can clear it", async () => {
-    seedReceipts([{ store: "Kabum", purchasedAt: "2026-12-01", items: [{ name: "Tênis", priceCents: 100, deadline: plus(20) }] }]);
-    state.search = "prazo=vencidos";
+    seedReceipts([{ store: "Kabum", purchasedAt: "2026-12-01", items: [{ name: "Sneakers", priceCents: 100, deadline: plus(20) }] }]);
+    state.search = "filter=expired";
     renderApp(<DeadlinesScreen />);
-    expect(await screen.findByText("Nada neste filtro")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Ver todos" }));
+    expect(await screen.findByText("Nothing in this filter")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "View all" }));
     expect(replace).toHaveBeenCalledWith("/");
   });
 
   it("shows the empty state, and loads the examples through the policy route", async () => {
     server.use(http.post("*/api/policy", () => HttpResponse.json({ windowDays: 30, source: "mock", confidence: "estimated", note: null })));
     renderApp(<DeadlinesScreen />);
-    expect(await screen.findByText("Nenhum recibo ainda")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Carregar exemplos" }));
+    expect(await screen.findByText("No receipts yet")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Load examples" }));
     await waitFor(() => expect(receiptStore.getSnapshot()).toHaveLength(4));
-    expect(await screen.findByText("Monitor 27 polegadas")).toBeInTheDocument();
+    expect(await screen.findByText("27-inch monitor")).toBeInTheDocument();
   });
 
   it("opens the detail panel and deletes the receipt from the browser", async () => {
     seed();
     renderApp(<DeadlinesScreen />);
-    await userEvent.click(await screen.findByRole("button", { name: "Ver detalhes de Fone" }));
-    expect(await screen.findByText("Origem do prazo")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: /Excluir recibo/ }));
-    expect(await screen.findByText("Nenhum recibo ainda")).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("button", { name: "View details for Headphones" }));
+    expect(await screen.findByText("Deadline source")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /Delete receipt/ }));
+    expect(await screen.findByText("No receipts yet")).toBeInTheDocument();
     expect(receiptStore.getSnapshot()).toHaveLength(0);
   });
 });

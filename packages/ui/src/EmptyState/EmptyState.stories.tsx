@@ -12,9 +12,9 @@ const meta: Meta<typeof EmptyState> = {
   tags: ["autodocs"],
   args: {
     icon: <Receipt size={28} />,
-    title: "Nenhum recibo ainda",
+    title: "No receipts yet",
     description: "Cole o texto de uma compra e o app calcula o último dia de cada item.",
-    action: <Button>Adicionar recibo</Button>,
+    action: <Button>Add receipt</Button>,
   },
 };
 export default meta;
@@ -23,7 +23,7 @@ type Story = StoryObj<typeof EmptyState>;
 
 export const Default: Story = {
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("button", { name: "Adicionar recibo" })).toBeInTheDocument();
+    await expect(within(canvasElement).getByRole("button", { name: "Add receipt" })).toBeInTheDocument();
   },
 };
 

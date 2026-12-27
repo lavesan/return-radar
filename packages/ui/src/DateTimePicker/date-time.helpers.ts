@@ -156,12 +156,12 @@ export function getYearOptions(viewYear: number, min?: string, max?: string, tod
   return years.sort((a, b) => b - a);
 }
 
-export const WEEKDAY_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"] as const;
-export const MONTH_LABELS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"] as const;
+export const WEEKDAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+export const MONTH_LABELS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] as const;
 
 export const DEFAULT_ERROR_MESSAGES: Record<DateTimeInputError | "incomplete", string> = {
-  date: "Essa data não existe.",
-  time: "Hora inválida (use 00:00 a 23:59).",
+  date: "That date doesn't exist.",
+  time: "Invalid time (use 00:00 to 23:59).",
   min: "Data antes do permitido.",
   max: "Data depois do permitido.",
   incomplete: "Complete a data e a hora.",

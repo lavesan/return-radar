@@ -5,7 +5,7 @@ import { DeadlinePill, deadlineAriaLabel } from "./DeadlinePill";
 describe("DeadlinePill", () => {
   it("shows days left with a positive tone when there is plenty of time", () => {
     render(<DeadlinePill daysLeft={20} windowDays={30} />);
-    const pill = screen.getByRole("img", { name: "20 dias restantes" });
+    const pill = screen.getByRole("img", { name: "20 days left" });
     expect(pill).toHaveAttribute("data-urgency", "ok");
     expect(pill.className).toMatch(/text-positive/);
     expect(pill).toHaveTextContent("20d");
@@ -20,19 +20,19 @@ describe("DeadlinePill", () => {
 
   it("labels the last day and an expired deadline in words", () => {
     const { rerender } = render(<DeadlinePill daysLeft={0} />);
-    expect(screen.getByRole("img", { name: "Último dia para devolver" })).toHaveTextContent("Hoje");
+    expect(screen.getByRole("img", { name: "Last day to return" })).toHaveTextContent("Today");
     rerender(<DeadlinePill daysLeft={-3} />);
-    expect(screen.getByRole("img", { name: "Prazo vencido" })).toHaveTextContent("Venceu");
+    expect(screen.getByRole("img", { name: "Deadline passed" })).toHaveTextContent("Expired");
   });
 
   it("handles an unknown deadline and the small size", () => {
     render(<DeadlinePill daysLeft={null} size="sm" />);
-    const pill = screen.getByRole("img", { name: "Prazo desconhecido" });
+    const pill = screen.getByRole("img", { name: "Unknown deadline" });
     expect(pill).toHaveTextContent("—");
     expect(pill.className).toMatch(/h-6/);
   });
 
   it("uses the singular for one day", () => {
-    expect(deadlineAriaLabel(1)).toBe("1 dia restante");
+    expect(deadlineAriaLabel(1)).toBe("1 day left");
   });
 });

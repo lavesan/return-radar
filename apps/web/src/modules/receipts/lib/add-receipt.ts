@@ -1,4 +1,5 @@
 import { buildItemRows, createReceiptSchema, statutoryFallback, type CreateReceiptInput, type ReturnPolicy } from "@repo/shared";
+import { cachePolicy, getCachedPolicy } from "./policy-cache";
 import { receiptStore } from "./receipt-store";
 import { newId, toReceipt, type StoredReceipt } from "./storage";
 import type { Receipt } from "./types";
@@ -14,6 +15,8 @@ type FetchLike = (url: string, init: { method: string; headers: Record<string, s
 
 /** Asks OUR server route (which holds the API key) for the store's policy. Network trouble degrades to the statutory estimate. */
 export async function fetchPolicy(store: string, purchasedAt: string, doFetch: FetchLike = (url, init) => fetch(url, init)): Promise<ReturnPolicy> {
+  const cached = getCachedPolicy(store, purchasedAt);
+  if (cached) return cached;
   try {
     const res = await doFetch("/api/policy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ store, purchasedAt }) });
     if (res.status === 429) {
@@ -21,7 +24,9 @@ export async function fetchPolicy(store: string, purchasedAt: string, doFetch: F
       throw new AddReceiptError(body?.error ?? "Too many lookups — try again in a few minutes.");
     }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return (await res.json()) as ReturnPolicy;
+    const policy = (await res.json()) as ReturnPolicy;
+    cachePolicy(store, purchasedAt, policy);
+    return policy;
   } catch (error) {
     if (error instanceof AddReceiptError) throw error;
     return { ...statutoryFallback(), note: "Couldn't look up the store's policy — statutory deadline estimated." };

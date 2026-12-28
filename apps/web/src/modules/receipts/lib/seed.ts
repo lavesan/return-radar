@@ -1,4 +1,4 @@
-import { returnDeadline, statutoryFallback, type ReturnPolicy } from "@repo/shared";
+import { returnDeadline, statutoryFallback, toUsdCents, type ReturnPolicy } from "@repo/shared";
 import { receiptStore } from "./receipt-store";
 import type { StoredReceipt } from "./storage";
 
@@ -45,8 +45,8 @@ export function recentPurchases(): StoredReceipt[] {
     items: order.items.map(([name, priceCents], n) => ({
       id: `${SEED_ID_PREFIX}${index + 1}-${n + 1}`,
       name,
-      priceCents,
-      currency: order.currency,
+      priceCents: toUsdCents(priceCents, order.currency),
+      currency: "USD", // everything is shown in dollars; Mercado Livre prices were paid in BRL and converted here
       windowDays: order.policy.windowDays,
       deadline: order.policy.deadline ?? null,
       policySource: order.policy.source,
@@ -57,7 +57,7 @@ export function recentPurchases(): StoredReceipt[] {
 }
 
 /** Bump when the built-in set changes: visitors who still only have built-in purchases get the new set once. */
-const SEED_VERSION = "4";
+const SEED_VERSION = "5";
 
 /** Seeds once per browser: only when nothing is stored and it has not been seeded before (deleting everything stays deleted). */
 export function seedIfFirstVisit(): boolean {

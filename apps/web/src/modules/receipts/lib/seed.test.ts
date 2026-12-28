@@ -12,9 +12,10 @@ describe("recentPurchases", () => {
     expect(json).not.toMatch(/Vitória|CNPJ|Mastercard|@|\d{8,}/);
   });
 
-  it("gives the discounted 25/12 order exactly what was paid (R$ 223,66)", () => {
+  it("shows Mercado Livre orders in dollars (R$ 223,66 paid on 25/12 ≈ $39.59)", () => {
     const order = recentPurchases().find((o) => o.purchasedAt === "2026-12-25" && o.items.length === 2)!;
-    expect(order.items.reduce((sum, i) => sum + i.priceCents, 0)).toBe(22366);
+    expect(order.items.reduce((sum, i) => sum + i.priceCents, 0)).toBe(3959);
+    expect(recentPurchases().every((o) => o.items.every((i) => i.currency === "USD"))).toBe(true);
   });
 });
 
@@ -22,7 +23,7 @@ describe("seedIfFirstVisit", () => {
   it("seeds an empty browser once, and never again after the visitor clears it", () => {
     expect(seedIfFirstVisit()).toBe(true);
     expect(receiptStore.getSnapshot()).toHaveLength(10);
-    expect(localStorage.getItem(SEEDED_KEY)).toBe("4");
+    expect(localStorage.getItem(SEEDED_KEY)).toBe("5");
     receiptStore.clear();
     expect(seedIfFirstVisit()).toBe(false);
     expect(receiptStore.getSnapshot()).toHaveLength(0);

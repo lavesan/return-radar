@@ -1,3 +1,11 @@
+/** Units of each currency per 1 USD — ECB reference rates of 2026-12-24 (frankfurter.dev). A demo constant, not a live feed. */
+export const PER_USD: Record<string, number> = { USD: 1, BRL: 5.6492, EUR: 0.93502, GBP: 0.78278 };
+
+/** Converts integer cents of `currency` to integer cents of USD (unknown currencies are treated as USD). */
+export function toUsdCents(cents: number, currency: string): number {
+  return Math.round(cents / (PER_USD[currency] ?? 1));
+}
+
 const formatters = new Map<string, Intl.NumberFormat>();
 
 /** `34990` → `$349.90` (or `R$349.90`, `€349.90`… by currency; USD by default). Money is always integer cents. */

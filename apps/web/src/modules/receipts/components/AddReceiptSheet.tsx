@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createReceiptSchema, formatMoney, parseReceiptText, todayIso, type CreateReceiptInput } from "@repo/shared";
+import { createReceiptSchema, formatMoney, parseReceiptText, todayIso, toUsdCents, type CreateReceiptInput } from "@repo/shared";
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { Button, Field, Input, Modal, Textarea } from "@repo/ui";
@@ -74,13 +74,13 @@ export function AddReceiptSheet({ open, onClose, onSubmit, submitting = false, e
           ) : (
             <>
               <p className="mb-2 text-xs font-medium text-muted-foreground">
-                {parsed.items.length} {parsed.items.length === 1 ? "item found" : "items found"}
+                {parsed.items.length} {parsed.items.length === 1 ? "item found" : "items found"}{parsed.currency === "USD" ? "" : ` · converted from ${parsed.currency} to USD`}
               </p>
               <ul className="flex flex-col gap-1">
                 {parsed.items.map((item, index) => (
                   <li key={`${item.name}-${index}`} className="flex justify-between gap-3">
                     <span className="truncate text-foreground">{item.name}</span>
-                    <span className="shrink-0 font-mono tabular-nums text-muted-foreground">{formatMoney(item.priceCents, parsed.currency)}</span>
+                    <span className="shrink-0 font-mono tabular-nums text-muted-foreground">{formatMoney(toUsdCents(item.priceCents, parsed.currency))}</span>
                   </li>
                 ))}
               </ul>

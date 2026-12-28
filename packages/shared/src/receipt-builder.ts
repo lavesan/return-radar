@@ -1,4 +1,5 @@
 import { returnDeadline } from "./deadline";
+import { toUsdCents } from "./format";
 import type { ReturnPolicy } from "./policy";
 import { parseReceiptText } from "./receipt-parser";
 
@@ -23,8 +24,8 @@ export function buildItemRows(text: string, purchasedAt: string, policy: ReturnP
   const deadline = policy.deadline !== undefined ? policy.deadline : returnDeadline(purchasedAt, policy.windowDays);
   return parsed.items.map((item) => ({
     name: item.name,
-    priceCents: item.priceCents,
-    currency: parsed.currency,
+    priceCents: toUsdCents(item.priceCents, parsed.currency),
+    currency: "USD",
     windowDays: policy.windowDays,
     deadline,
     policySource: policy.source,

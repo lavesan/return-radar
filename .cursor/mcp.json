@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pricemend": {
+      "url": "https://pricemend.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:PRICEMEND_API_KEY}"
+      }
+    }
+  }
+}

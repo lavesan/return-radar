@@ -1,5 +1,7 @@
 import { parseIsoDate } from "./deadline";
 
+export type Currency = "USD" | "BRL" | "EUR" | "GBP";
+
 export interface ParsedItem {
   name: string;
   priceCents: number;
@@ -11,12 +13,18 @@ export interface ParsedReceipt {
   /** `YYYY-MM-DD` found anywhere in the text (`dd/mm/yyyy` or ISO), else `null`. */
   purchasedAt: string | null;
   items: ParsedItem[];
+  /** From the symbols in the text (`R$`, `€`, `£`); `USD` when there is none. */
+  currency: Currency;
 }
 
 const SKIP_LINE =
-  /\b(total|subtotal|sub-total|tax|vat|discount|shipping|change|payment|card|cash|qty|amount|balance|troco|desconto|frete|cpf|cnpj|cupom|nfc-?e|nota fiscal|pagamento|cart[aã]o|dinheiro|pix|itens?|qtd|vl\.?\s*unit)\b/i;
-const PRICE_AT_END = /(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2}|\d+[.,]\d{2})\s*$/;
-const DATE_BR = /\b(\d{2})\/(\d{2})\/(\d{4})\b/;
+  /\b(total|invoice|receipt|thank you|subtotal|sub-total|tax|vat|discount|shipping|payment|visa|mastercard|cash|qty|balance|troco|desconto|frete|cpf|cnpj|cupom|nfc-?e|nota fiscal|pagamento|cart[aã]o|dinheiro|pix|itens?|qtd|vl\.?\s*unit)\b/i;
+const CURRENCY_CODE = "(?:USD|BRL|EUR|GBP)";
+const PRICE_AT_END = new RegExp(`(?:R\\$|US\\$|[$€£])?\\s*(\\d{1,3}(?:,\\d{3})+\\.\\d{2}|\\d{1,3}(?:\\.\\d{3})+,\\d{2}|\\d+[.,]\\d{2})(?:\\s*${CURRENCY_CODE})?\\s*$`, "i");
+const DATE_BR = /\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/;
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const DATE_TEXT_MDY = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/i;
+const DATE_TEXT_DMY = /\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(\d{4})\b/i;
 const DATE_ISO = /\b(\d{4})-(\d{2})-(\d{2})\b/;
 
 /** `1.234,56` / `39,99` / `39.99` → cents; `null` if it isn't a price. */
@@ -33,18 +41,37 @@ export function parsePriceToCents(raw: string): number | null {
   return null;
 }
 
+const pad = (n: number | string) => String(n).padStart(2, "0");
+
 function findDate(text: string): string | null {
-  const br = DATE_BR.exec(text);
-  if (br) {
-    const iso = `${br[3]}-${br[2]}-${br[1]}`;
+  const slash = DATE_BR.exec(text);
+  if (slash) {
+    const [a, b, year] = [Number(slash[1]), Number(slash[2]), slash[3]!];
+    // `20/12/2026` can only be day/month; an ambiguous `05/12/2026` is read the American way (month/day), like the UI.
+    const candidates = a > 12 ? [`${year}-${pad(b)}-${pad(a)}`] : b > 12 ? [`${year}-${pad(a)}-${pad(b)}`] : [`${year}-${pad(a)}-${pad(b)}`, `${year}-${pad(b)}-${pad(a)}`];
+    const valid = candidates.find((iso) => parseIsoDate(iso) !== null);
+    if (valid) return valid;
+  }
+  const mdy = DATE_TEXT_MDY.exec(text);
+  if (mdy) {
+    const iso = `${mdy[3]}-${pad(MONTHS.indexOf(mdy[1]!.toLowerCase()) + 1)}-${pad(mdy[2]!)}`;
+    if (parseIsoDate(iso) !== null) return iso;
+  }
+  const dmy = DATE_TEXT_DMY.exec(text);
+  if (dmy) {
+    const iso = `${dmy[3]}-${pad(MONTHS.indexOf(dmy[2]!.toLowerCase()) + 1)}-${pad(dmy[1]!)}`;
     if (parseIsoDate(iso) !== null) return iso;
   }
   const isoMatch = DATE_ISO.exec(text);
-  if (isoMatch) {
-    const iso = isoMatch[0];
-    if (parseIsoDate(iso) !== null) return iso;
-  }
+  if (isoMatch && parseIsoDate(isoMatch[0]) !== null) return isoMatch[0];
   return null;
+}
+
+function findCurrency(text: string): Currency {
+  if (/R\$|\bBRL\b/i.test(text)) return "BRL";
+  if (/€|\bEUR\b/i.test(text)) return "EUR";
+  if (/£|\bGBP\b/i.test(text)) return "GBP";
+  return "USD";
 }
 
 function cleanItemName(raw: string): string {
@@ -75,14 +102,14 @@ export function parseReceiptText(text: string): ParsedReceipt {
     if (!match) continue;
     const priceCents = parsePriceToCents(match[1]!);
     if (priceCents === null || priceCents <= 0) continue;
-    const name = cleanItemName(line.slice(0, match.index).replace(/R\$\s*$/i, ""));
+    const name = cleanItemName(line.slice(0, match.index).replace(/(?:R\$|US\$|[$€£])\s*$/i, ""));
     if (name.length < 2 || /^[\d\s/.:-]+$/.test(name)) continue;
     items.push({ name, priceCents });
   }
 
   const first = lines[0];
   const looksLikeStore =
-    !!first && !PRICE_AT_END.test(first) && !DATE_BR.test(first) && !DATE_ISO.test(first) && !SKIP_LINE.test(first);
+    !!first && !PRICE_AT_END.test(first) && findDate(first) === null && !SKIP_LINE.test(first);
 
-  return { store: looksLikeStore ? first! : null, purchasedAt, items };
+  return { store: looksLikeStore ? first! : null, purchasedAt, items, currency: findCurrency(text) };
 }

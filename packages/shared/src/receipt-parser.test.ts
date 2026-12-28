@@ -52,4 +52,25 @@ describe("createReceiptSchema", () => {
     expect(createReceiptSchema.safeParse({ store: "", purchasedAt: "2026-12-24", text: "x" }).success).toBe(false);
     expect(createReceiptSchema.safeParse({ store: "Zara", purchasedAt: "2026-13-40", text: "Shirt 1.00" }).success).toBe(false);
   });
+
+  it("reads an American receipt: MM/DD/YYYY, $ prices with thousands separators, no stray symbols in names", () => {
+    const parsed = parseReceiptText("Target\n12/20/2026\nHeadphones $49.99\nGaming laptop $1,299.00\nTotal $1,348.99");
+    expect(parsed).toMatchObject({ store: "Target", purchasedAt: "2026-12-20", currency: "USD" });
+    expect(parsed.items).toEqual([
+      { name: "Headphones", priceCents: 4999 },
+      { name: "Gaming laptop", priceCents: 129900 },
+    ]);
+  });
+
+  it("reads written dates and trailing currency codes, and tells dd/mm from mm/dd when only one fits", () => {
+    expect(parseReceiptText("Zara\nDec 20, 2026\nShirt 29.90 USD").purchasedAt).toBe("2026-12-20");
+    expect(parseReceiptText("Zara\n20 December 2026\nShirt 29.90 USD").items[0]).toEqual({ name: "Shirt", priceCents: 2990 });
+    expect(parseReceiptText("Loja\n20/12/2026\nCamisa R$ 229,90")).toMatchObject({ purchasedAt: "2026-12-20", currency: "BRL" });
+    expect(parseReceiptText("Shop\n05/12/2026\nHat 9.99").purchasedAt).toBe("2026-05-12");
+  });
+
+  it("detects € and £", () => {
+    expect(parseReceiptText("Shop\nHat €9.99").currency).toBe("EUR");
+    expect(parseReceiptText("Shop\nHat £9.99").currency).toBe("GBP");
+  });
 });

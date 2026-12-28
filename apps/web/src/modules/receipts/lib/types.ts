@@ -3,6 +3,8 @@ export interface ReceiptItem {
   receiptId: string;
   name: string;
   priceCents: number;
+  /** ISO 4217 code, e.g. `USD`, `BRL`. */
+  currency: string;
   store: string;
   /** `YYYY-MM-DD`. */
   purchasedAt: string;

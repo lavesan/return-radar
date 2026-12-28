@@ -22,7 +22,7 @@ describe("seedIfFirstVisit", () => {
   it("seeds an empty browser once, and never again after the visitor clears it", () => {
     expect(seedIfFirstVisit()).toBe(true);
     expect(receiptStore.getSnapshot()).toHaveLength(10);
-    expect(localStorage.getItem(SEEDED_KEY)).toBe("3");
+    expect(localStorage.getItem(SEEDED_KEY)).toBe("4");
     receiptStore.clear();
     expect(seedIfFirstVisit()).toBe(false);
     expect(receiptStore.getSnapshot()).toHaveLength(0);

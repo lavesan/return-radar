@@ -5,6 +5,7 @@ import { parseReceiptText } from "./receipt-parser";
 export interface ItemRow {
   name: string;
   priceCents: number;
+  currency: string;
   windowDays: number | null;
   /** ISO date or null. */
   deadline: string | null;
@@ -23,6 +24,7 @@ export function buildItemRows(text: string, purchasedAt: string, policy: ReturnP
   return parsed.items.map((item) => ({
     name: item.name,
     priceCents: item.priceCents,
+    currency: parsed.currency,
     windowDays: policy.windowDays,
     deadline,
     policySource: policy.source,

@@ -21,7 +21,7 @@ describe("AddReceiptSheet", () => {
 
   it("keeps save disabled until an item is found", () => {
     renderApp(<AddReceiptSheet open onClose={() => {}} onSubmit={() => {}} />);
-    expect(screen.getByText(/No items found yet/)).toBeInTheDocument();
+    expect(screen.getByText(/Items appear here/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Save receipt" })).toBeDisabled();
   });
 

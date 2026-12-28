@@ -20,7 +20,7 @@ describe("POST /api/policy", () => {
   it("rejects a bad body with 400", async () => {
     const res = await call({ store: "", purchasedAt: "2026-02-31" }, "3.3.3.3");
     expect(res.status).toBe(400);
-    expect((await res.json()).error).toMatch(/Informe a loja/);
+    expect((await res.json()).error).toMatch(/Enter the store/);
     expect((await call("nope", "3.3.3.4")).status).toBe(400);
   });
 

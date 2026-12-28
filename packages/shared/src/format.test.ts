@@ -3,9 +3,10 @@ import { formatDate, formatDaysLeft, formatMoney } from "./format";
 import { statutoryFallback } from "./policy";
 
 describe("format", () => {
-  it("formats cents as BRL", () => {
-    expect(formatMoney(34990)).toBe("R$349.90");
-    expect(formatMoney(0)).toBe("R$0.00");
+  it("formats cents in the given currency (USD by default)", () => {
+    expect(formatMoney(34990)).toBe("$349.90");
+    expect(formatMoney(34990, "BRL")).toBe("R$349.90");
+    expect(formatMoney(0, "EUR")).toBe("€0.00");
   });
 
   it("formats ISO dates", () => {

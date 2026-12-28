@@ -3,8 +3,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createReceiptSchema, formatMoney, parseReceiptText, todayIso, type CreateReceiptInput } from "@repo/shared";
 import { useEffect, useMemo } from "react";
-import { Controller, useForm } from "react-hook-form";
-import { Button, DateTimePicker, Field, Input, Modal, Textarea } from "@repo/ui";
+import { useForm } from "react-hook-form";
+import { Button, Field, Input, Modal, Textarea } from "@repo/ui";
 
 interface AddReceiptSheetProps {
   open: boolean;
@@ -15,20 +15,19 @@ interface AddReceiptSheetProps {
   error?: string | null;
 }
 
-const EMPTY: CreateReceiptInput = { store: "", purchasedAt: "", text: "" };
+const emptyForm = (): CreateReceiptInput => ({ store: "", purchasedAt: todayIso(), text: "" });
 
 /** Paste a receipt, see the items we understood right away, then save. A bottom sheet on mobile, a side panel on desktop. */
 export function AddReceiptSheet({ open, onClose, onSubmit, submitting = false, error = null }: AddReceiptSheetProps) {
   const {
     register,
-    control,
     handleSubmit,
     watch,
     setValue,
     getFieldState,
     reset,
     formState: { errors },
-  } = useForm<CreateReceiptInput>({ resolver: zodResolver(createReceiptSchema), defaultValues: EMPTY, mode: "onChange" });
+  } = useForm<CreateReceiptInput>({ resolver: zodResolver(createReceiptSchema), defaultValues: emptyForm(), mode: "onChange" });
 
   const text = watch("text");
   const parsed = useMemo(() => parseReceiptText(text ?? ""), [text]);
@@ -40,7 +39,7 @@ export function AddReceiptSheet({ open, onClose, onSubmit, submitting = false, e
   }, [parsed.store, parsed.purchasedAt, getFieldState, setValue]);
 
   useEffect(() => {
-    if (!open) reset(EMPTY);
+    if (!open) reset(emptyForm());
   }, [open, reset]);
 
   const canSubmit = parsed.items.length > 0 && !submitting;
@@ -66,12 +65,12 @@ export function AddReceiptSheet({ open, onClose, onSubmit, submitting = false, e
     >
       <form id="add-receipt-form" className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         <Field label="Receipt text" error={errors.text?.message}>
-          <Textarea rows={7} placeholder={"Best Buy\n2026-12-20\nWireless mouse   24.99\nUSB-C cable   12.50"} invalid={!!errors.text} {...register("text")} />
+          <Textarea rows={7} placeholder={"Best Buy\n12/20/2026\nWireless mouse   $24.99\nUSB-C cable   $12.50"} invalid={!!errors.text} {...register("text")} />
         </Field>
 
         <div aria-live="polite" className="rounded-lg border border-border bg-surface p-3 text-sm">
           {parsed.items.length === 0 ? (
-            <p className="text-muted-foreground">No items found yet — each item line must end with its price (e.g. 39.90).</p>
+            <p className="text-muted-foreground">Items appear here as you paste — each item line ends with its price (e.g. $39.90).</p>
           ) : (
             <>
               <p className="mb-2 text-xs font-medium text-muted-foreground">
@@ -81,7 +80,7 @@ export function AddReceiptSheet({ open, onClose, onSubmit, submitting = false, e
                 {parsed.items.map((item, index) => (
                   <li key={`${item.name}-${index}`} className="flex justify-between gap-3">
                     <span className="truncate text-foreground">{item.name}</span>
-                    <span className="shrink-0 font-mono tabular-nums text-muted-foreground">{formatMoney(item.priceCents)}</span>
+                    <span className="shrink-0 font-mono tabular-nums text-muted-foreground">{formatMoney(item.priceCents, parsed.currency)}</span>
                   </li>
                 ))}
               </ul>
@@ -94,22 +93,7 @@ export function AddReceiptSheet({ open, onClose, onSubmit, submitting = false, e
             <Input placeholder="e.g. Amazon" invalid={!!errors.store} {...register("store")} />
           </Field>
           <Field label="Purchase date" error={errors.purchasedAt?.message}>
-            <Controller
-              control={control}
-              name="purchasedAt"
-              render={({ field }) => (
-                <DateTimePicker
-                  aria-label="Purchase date"
-                  withTime={false}
-                  max={todayIso()}
-                  value={field.value}
-                  onChange={(value, state) => {
-                    // `incomplete`/`invalid` come back as "" and must NOT count as an empty-but-OK date.
-                    field.onChange(state === "incomplete" || state === "invalid" ? "" : value);
-                  }}
-                />
-              )}
-            />
+            <Input type="date" max={todayIso()} invalid={!!errors.purchasedAt} {...register("purchasedAt")} />
           </Field>
         </div>
 

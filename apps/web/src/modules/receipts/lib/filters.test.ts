@@ -24,7 +24,7 @@ describe("filters", () => {
   });
 
   it("summarize counts open, soon and expired items, the open value and the next deadline", () => {
-    expect(summarize(ITEMS)).toEqual({ total: 4, open: 2, within7: 1, expired: 1, openValueCents: 300, nextInDays: 2, nextName: "A" });
+    expect(summarize(ITEMS)).toEqual({ total: 4, open: 2, within7: 1, expired: 1, openValues: [{ currency: "USD", cents: 300 }], nextInDays: 2, nextName: "A" });
     expect(summarize([ITEMS[2]!, ITEMS[3]!])).toMatchObject({ open: 0, nextInDays: null, nextName: null });
   });
 

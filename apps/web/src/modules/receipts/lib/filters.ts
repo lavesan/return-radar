@@ -22,11 +22,17 @@ export interface DeadlineSummary {
   open: number;
   within7: number;
   expired: number;
-  /** Sum of the prices of items still returnable. */
-  openValueCents: number;
+  /** Sum of the prices of items still returnable, per currency (largest first). */
+  openValues: { currency: string; cents: number }[];
   /** Days until the soonest open deadline, or null when none is open. */
   nextInDays: number | null;
   nextName: string | null;
+}
+
+function sumByCurrency(items: ReceiptItem[]): { currency: string; cents: number }[] {
+  const totals = new Map<string, number>();
+  for (const i of items) totals.set(i.currency, (totals.get(i.currency) ?? 0) + i.priceCents);
+  return [...totals].map(([currency, cents]) => ({ currency, cents })).sort((a, b) => b.cents - a.cents);
 }
 
 export function summarize(items: ReceiptItem[]): DeadlineSummary {
@@ -37,7 +43,7 @@ export function summarize(items: ReceiptItem[]): DeadlineSummary {
     open: open.length,
     within7: open.filter((i) => (i.daysLeft ?? 0) <= 7).length,
     expired: items.filter((i) => i.daysLeft !== null && i.daysLeft < 0).length,
-    openValueCents: open.reduce((sum, i) => sum + i.priceCents, 0),
+    openValues: sumByCurrency(open),
     nextInDays: next?.daysLeft ?? null,
     nextName: next?.name ?? null,
   };

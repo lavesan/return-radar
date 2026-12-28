@@ -8,6 +8,7 @@ const storedItem = z.object({
   id: z.string(),
   name: z.string(),
   priceCents: z.number().int().nonnegative(),
+  currency: z.string().default("USD"),
   windowDays: z.number().int().nullable(),
   deadline: z.string().nullable(),
   policySource: z.string(),

@@ -8,7 +8,7 @@ interface DeadlineKpisProps {
   loading?: boolean;
 }
 
-const PLACEHOLDER: DeadlineSummary = { total: 0, open: 0, within7: 0, expired: 0, openValueCents: 0, nextInDays: null, nextName: null };
+const PLACEHOLDER: DeadlineSummary = { total: 0, open: 0, within7: 0, expired: 0, openValues: [], nextInDays: null, nextName: null };
 
 /** The four KPI tiles at the top of the Prazos screen (a swipe strip on mobile). */
 export function DeadlineKpis({ summary, loading = false }: DeadlineKpisProps) {
@@ -45,8 +45,8 @@ export function DeadlineKpis({ summary, loading = false }: DeadlineKpisProps) {
         icon={<Wallet size={16} />}
         iconTone="positive"
         label="Still returnable"
-        value={<span className="font-mono tabular-nums">{formatMoney(s.openValueCents)}</span>}
-        hint="sum of open items"
+        value={<span className="font-mono tabular-nums">{s.openValues.length === 0 ? formatMoney(0) : s.openValues.slice(0, 2).map((v) => formatMoney(v.cents, v.currency)).join(" + ")}</span>}
+        hint={s.openValues.length > 2 ? `+${s.openValues.length - 2} more currencies` : "sum of open items"}
       />
       <StatTile
         variant="kpi"

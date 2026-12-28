@@ -19,6 +19,28 @@ test("empty state, then add a receipt by pasting its text and see the deadline",
   await expect(list.getByText("until Dec 27")).toHaveCount(2);
 });
 
+test("a typical American receipt just works: MM/DD/YYYY date, $ prices, nothing else to fill in", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Add receipt" }).first().click();
+  await page.getByLabel("Receipt text").fill("Target\n12/20/2026\nHeadphones $49.99\nGaming laptop $1,299.00\nTotal $1,348.99");
+  await expect(page.getByText("2 items found")).toBeVisible();
+  await expect(page.getByLabel("Store")).toHaveValue("Target");
+  await expect(page.getByLabel("Purchase date")).toHaveValue("2026-12-20");
+  await page.getByRole("button", { name: "Save receipt" }).click();
+  const list = page.getByRole("list", { name: "Items by deadline" });
+  await expect(list.getByText("Headphones", { exact: true })).toBeVisible();
+  await expect(list.getByText("$1,299.00").filter({ visible: true })).toHaveCount(1);
+  await expect(page.getByText("2 items saved from Target.")).toBeVisible();
+});
+
+test("saving works with only the receipt text, because the date defaults to today", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Add receipt" }).first().click();
+  await page.getByLabel("Receipt text").fill("Zara\nLinen shirt 29.90");
+  await page.getByRole("button", { name: "Save receipt" }).click();
+  await expect(page.getByRole("list", { name: "Items by deadline" }).getByText("Linen shirt")).toBeVisible();
+});
+
 test("the receipt survives a reload (it lives in the browser)", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Add receipt" }).first().click();

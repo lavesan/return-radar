@@ -22,11 +22,11 @@ export function ItemRow({ item, onOpen }: ItemRowProps) {
         <p className="truncate text-sm font-medium text-foreground">{item.name}</p>
         <p className="mt-0.5 truncate text-xs text-muted-foreground">
           {item.store} · purchased {formatDate(item.purchasedAt, true)}
-          <span className="font-mono tabular-nums sm:hidden"> · {formatMoney(item.priceCents)}</span>
+          <span className="font-mono tabular-nums sm:hidden"> · {formatMoney(item.priceCents, item.currency)}</span>
         </p>
       </div>
       <span className="hidden w-28 shrink-0 text-right font-mono text-[13px] tabular-nums text-foreground sm:block">
-        {formatMoney(item.priceCents)}
+        {formatMoney(item.priceCents, item.currency)}
       </span>
       <span className="hidden w-24 shrink-0 text-right text-xs text-subtle-foreground md:block">
         {item.deadline ? `until ${formatDate(item.deadline, true)}` : "no deadline"}

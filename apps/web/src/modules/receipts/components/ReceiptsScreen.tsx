@@ -27,7 +27,7 @@ export function ReceiptsScreen() {
                   </p>
                 </div>
                 <span className="font-mono text-[13px] tabular-nums text-foreground">
-                  {formatMoney(receipt.items.reduce((sum, i) => sum + i.priceCents, 0))}
+                  {formatMoney(receipt.items.reduce((sum, i) => sum + i.priceCents, 0), receipt.items[0]?.currency)}
                 </span>
               </li>
             ))}

@@ -1,8 +1,13 @@
-const BRL = new Intl.NumberFormat("en-US", { style: "currency", currency: "BRL" });
+const formatters = new Map<string, Intl.NumberFormat>();
 
-/** `34990` → `R$349.90`. Money is always integer cents. */
-export function formatMoney(cents: number): string {
-  return BRL.format(cents / 100).replace(/\s/g, " ");
+/** `34990` → `$349.90` (or `R$349.90`, `€349.90`… by currency; USD by default). Money is always integer cents. */
+export function formatMoney(cents: number, currency = "USD"): string {
+  let formatter = formatters.get(currency);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat("en-US", { style: "currency", currency });
+    formatters.set(currency, formatter);
+  }
+  return formatter.format(cents / 100).replace(/\s/g, " ");
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;

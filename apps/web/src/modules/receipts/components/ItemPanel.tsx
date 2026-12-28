@@ -54,10 +54,10 @@ export function ItemPanel({ item, onClose, onDeleteReceipt }: ItemPanelProps) {
           <DeadlinePill daysLeft={item.daysLeft} windowDays={item.windowDays} className="self-start" />
           <dl>
             <Row label="Amount">
-              <span className="font-mono tabular-nums">{formatMoney(item.priceCents)}</span>
+              <span className="font-mono tabular-nums">{formatMoney(item.priceCents, item.currency)}</span>
             </Row>
             <Row label="Purchased on">{formatDate(item.purchasedAt)}</Row>
-            <Row label="Return window">{item.windowDays === null ? "not stated" : `${item.windowDays} dias`}</Row>
+            <Row label="Return window">{item.windowDays === null ? "not stated" : `${item.windowDays} days`}</Row>
             <Row label="Last day">{item.deadline ? formatDate(item.deadline) : "—"}</Row>
             <Row label="Deadline source">
               <span className="inline-flex items-center gap-2">

@@ -4,10 +4,10 @@ import { parseIsoDate } from "./deadline";
 const isoDate = z.string().refine((v) => parseIsoDate(v) !== null, "Invalid date (use YYYY-MM-DD)");
 
 export const createReceiptSchema = z.object({
-  store: z.string().trim().min(1, "Informe a loja").max(80),
+  store: z.string().trim().min(1, "Enter the store").max(80),
   purchasedAt: isoDate,
   /** Raw pasted receipt / order e-mail text. */
-  text: z.string().trim().min(3, "Cole o texto do recibo").max(20_000),
+  text: z.string().trim().min(3, "Paste the receipt text").max(20_000),
 });
 export type CreateReceiptInput = z.infer<typeof createReceiptSchema>;
 

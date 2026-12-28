@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { newId, parseStored, toItems, toReceipt, type StoredReceipt } from "./storage";
 
-const item = (name: string, deadline: string | null) => ({ id: newId(), name, priceCents: 100, windowDays: 7, deadline, policySource: "mock", policyConfidence: "estimated", policyNote: null });
+const item = (name: string, deadline: string | null) => ({ id: newId(), name, priceCents: 100, currency: "USD", windowDays: 7, deadline, policySource: "mock", policyConfidence: "estimated", policyNote: null });
 const receipt = (items: ReturnType<typeof item>[]): StoredReceipt => ({ id: "r1", store: "Store", purchasedAt: "2026-12-20", createdAt: "x", items });
 
 describe("parseStored", () => {

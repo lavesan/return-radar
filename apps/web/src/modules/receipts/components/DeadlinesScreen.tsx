@@ -4,10 +4,15 @@ import { Inbox } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Button, Card, EmptyState, SegmentedControl, SkeletonRows, useToast } from "@repo/ui";
+import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
+import { useInfiniteSlice } from "@/shared/hooks/useInfiniteSlice";
+import { LoadMore } from "@/shared/components/LoadMore";
+import { SearchField } from "@/shared/components/SearchField";
 import { useItems } from "../hooks/useReceipts";
 import { useLoadExamples } from "../hooks/useLoadExamples";
 import { useRemoveReceipt } from "../hooks/useRemoveReceipt";
 import { filterItems, parseFilter, summarize, type DeadlineFilter } from "../lib/filters";
+import { searchItems } from "../lib/search";
 import type { ReceiptItem } from "../lib/types";
 import { DeadlineKpis } from "./DeadlineKpis";
 import { ItemPanel } from "./ItemPanel";
@@ -34,7 +39,10 @@ export function DeadlinesScreen() {
   const loading = items === null;
   const list = useMemo(() => items ?? [], [items]);
   const summary = useMemo(() => (items ? summarize(items) : null), [items]);
-  const visible = useMemo(() => filterItems(list, filter), [list, filter]);
+  const [query, setQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(query);
+  const matches = useMemo(() => searchItems(filterItems(list, filter), debouncedQuery), [list, filter, debouncedQuery]);
+  const { visible, hasMore, showMore, sentinelRef, total } = useInfiniteSlice(matches, `${filter}|${debouncedQuery}`);
 
   const setFilter = (value: DeadlineFilter) => router.replace(value === "all" ? pathname : `${pathname}?filter=${value}`);
 
@@ -47,17 +55,28 @@ export function DeadlinesScreen() {
 
       <DeadlineKpis summary={summary} loading={loading} />
 
-      <Card flush title="Items" actions={<SegmentedControl ariaLabel="Filter deadlines" value={filter} onChange={setFilter} options={OPTIONS} />}>
+      <Card
+        flush
+        title="Items"
+        actions={
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+            <SearchField label="Search items" placeholder="Search items or stores" value={query} onChange={setQuery} />
+            <SegmentedControl ariaLabel="Filter deadlines" value={filter} onChange={setFilter} options={OPTIONS} />
+          </div>
+        }
+      >
         {loading ? (
           <SkeletonRows rows={5} label="Loading items" />
         ) : visible.length === 0 ? (
           <EmptyState
             icon={<Inbox size={22} />}
-            title={list.length === 0 ? "No receipts yet" : "Nothing in this filter"}
+            title={list.length === 0 ? "No receipts yet" : debouncedQuery ? `No matches for “${debouncedQuery}”` : "Nothing in this filter"}
             description={
               list.length === 0
                 ? "Paste the text of a purchase under “Add receipt”."
-                : "Change the filter to see the other items."
+                : debouncedQuery
+                  ? "Try another word, or clear the search."
+                  : "Change the filter to see the other items."
             }
             action={
               list.length === 0 ? (
@@ -72,18 +91,27 @@ export function DeadlinesScreen() {
                   ) : null}
                 </div>
               ) : (
-                <Button variant="secondary" onClick={() => setFilter("all")}>
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setQuery("");
+                    setFilter("all");
+                  }}
+                >
                   View all
                 </Button>
               )
             }
           />
         ) : (
-          <ul aria-label="Items by deadline">
-            {visible.map((item) => (
-              <ItemRow key={item.id} item={item} onOpen={setSelected} />
-            ))}
-          </ul>
+          <>
+            <ul aria-label="Items by deadline">
+              {visible.map((item) => (
+                <ItemRow key={item.id} item={item} onOpen={setSelected} />
+              ))}
+            </ul>
+            {hasMore ? <LoadMore sentinelRef={sentinelRef} onClick={showMore} shown={visible.length} total={total} /> : null}
+          </>
         )}
       </Card>
 

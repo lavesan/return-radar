@@ -83,4 +83,33 @@ describe("DeadlinesScreen", () => {
     expect(await screen.findByText("No receipts yet")).toBeInTheDocument();
     expect(receiptStore.getSnapshot()).toHaveLength(0);
   });
+
+  it("searches by item or store (debounced), shows a clear button, and clears", async () => {
+    seed();
+    renderApp(<DeadlinesScreen />);
+    await screen.findByText("Shirt");
+    const box = screen.getByRole("textbox", { name: "Search items" });
+    await userEvent.type(box, "sneak");
+    await waitFor(() => expect(screen.queryByText("Shirt")).not.toBeInTheDocument());
+    expect(screen.getByText("Sneakers")).toBeInTheDocument();
+    await userEvent.clear(box);
+    await userEvent.type(box, "zzz");
+    expect(await screen.findByText(/No matches for “zzz”/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(await screen.findByText("Shirt")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Clear search" })).not.toBeInTheDocument();
+  });
+
+  it("loads the list ten at a time", async () => {
+    seedReceipts([{ store: "Bulk", purchasedAt: "2026-12-01", items: Array.from({ length: 23 }, (_, n) => ({ name: `Thing ${String(n).padStart(2, "0")}`, priceCents: 100 + n, deadline: plus(n + 1) })) }]);
+    renderApp(<DeadlinesScreen />);
+    const list = await screen.findByRole("list", { name: "Items by deadline" });
+    expect(list.querySelectorAll("li")).toHaveLength(10);
+    expect(screen.getByText("Showing 10 of 23")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Show more" }));
+    expect(list.querySelectorAll("li")).toHaveLength(20);
+    await userEvent.click(screen.getByRole("button", { name: "Show more" }));
+    expect(list.querySelectorAll("li")).toHaveLength(23);
+    expect(screen.queryByRole("button", { name: "Show more" })).not.toBeInTheDocument();
+  });
 });

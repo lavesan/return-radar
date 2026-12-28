@@ -32,4 +32,9 @@ describe("toReceipt / toItems", () => {
   it("newId makes distinct ids", () => {
     expect(newId()).not.toBe(newId());
   });
+
+  it("converts items saved in another currency to dollars when read", () => {
+    const stored = receipt([{ ...item("Hat", "2026-12-27"), priceCents: 56492, currency: "BRL" }]);
+    expect(toReceipt(stored, "2026-12-20").items[0]).toMatchObject({ priceCents: 10000, currency: "USD" });
+  });
 });

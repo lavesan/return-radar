@@ -1,4 +1,4 @@
-import { daysLeft } from "@repo/shared";
+import { daysLeft, toUsdCents } from "@repo/shared";
 import { z } from "zod";
 import type { Receipt, ReceiptItem } from "./types";
 
@@ -49,6 +49,9 @@ export function toReceipt(stored: StoredReceipt, today: string): Receipt {
     createdAt: stored.createdAt,
     items: stored.items.map((item) => ({
       ...item,
+      // Everything is shown in dollars: older saved items in another currency are converted when read.
+      priceCents: toUsdCents(item.priceCents, item.currency),
+      currency: "USD",
       receiptId: stored.id,
       store: stored.store,
       purchasedAt: stored.purchasedAt,

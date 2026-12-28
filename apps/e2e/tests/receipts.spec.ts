@@ -41,6 +41,28 @@ test("saving works with only the receipt text, because the date defaults to toda
   await expect(page.getByRole("list", { name: "Items by deadline" }).getByText("Linen shirt")).toBeVisible();
 });
 
+test("long lists load ten at a time while scrolling, and the search box filters them", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Add receipt" }).first().click();
+  const lines = Array.from({ length: 24 }, (_, n) => `Gadget ${String(n + 1).padStart(2, "0")} $${10 + n}.00`).join("\n");
+  await page.getByLabel("Receipt text").fill(`Target\n12/20/2026\n${lines}`);
+  await page.getByRole("button", { name: "Save receipt" }).click();
+  const rows = page.getByRole("list", { name: "Items by deadline" }).locator("li");
+  await expect(rows).toHaveCount(10);
+  await page.getByText("Showing 10 of 24").scrollIntoViewIfNeeded();
+  await expect(rows).toHaveCount(20);
+  await page.getByText("Showing 20 of 24").scrollIntoViewIfNeeded();
+  await expect(rows).toHaveCount(24);
+
+  const search = page.getByRole("textbox", { name: "Search items" });
+  await search.fill("gadget 07");
+  await expect(rows).toHaveCount(1);
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(rows).toHaveCount(10);
+  await search.fill("nothing like this");
+  await expect(page.getByText("No matches for")).toBeVisible();
+});
+
 test("the receipt survives a reload (it lives in the browser)", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Add receipt" }).first().click();

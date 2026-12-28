@@ -10,7 +10,7 @@ export function ReceiptsScreen() {
   const receipts = useReceipts();
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-xl font-semibold tracking-tight text-foreground">Recibos</h1>
+      <h1 className="text-xl font-semibold tracking-tight text-foreground">Receipts</h1>
       <Card flush>
         {receipts === null ? (
           <SkeletonRows rows={4} label="Loading receipts" />
